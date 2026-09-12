@@ -1,7 +1,7 @@
 # 小朋友英文大冒險 — Handoff 文件
 
 > 給未來 Claude session 的快速上手指南。每次大改動後請更新此檔案。
-> 最後更新：2026-05-31
+> 最後更新：2026-09-12
 
 ---
 
@@ -9,7 +9,7 @@
 
 | 項目 | 內容 |
 |------|------|
-| 唯一檔案 | `C:\Users\Chi\Desktop\claude-main\index.html` |
+| 唯一檔案 | `C:\Users\Chi\Desktop\AI專案\小朋友英文大冒險\index.html` |
 | 本機伺服器 | `http://localhost:3000`（.claude/launch.json 已設定） |
 | 語言 | 單檔 HTML + CSS + JavaScript（無框架、無 npm） |
 | 總行數 | ~5400+ 行 |
@@ -17,6 +17,32 @@
 | GitHub repo | `https://github.com/elain-chi/englishwords-adventure` |
 | 公開網址 | `https://elain-chi.github.io/englishwords-adventure/` |
 | 部署方式 | GitHub Pages，main branch 自動部署，push 後幾分鐘生效 |
+
+---
+
+## 資料夾搬遷紀錄（2026-09-12）
+
+- 專案資料夾從 `C:\Users\Chi\Desktop\claude-main` 搬到 `C:\Users\Chi\Desktop\AI專案\小朋友英文大冒險`，跟其他個人專案放在同一層、名字也對得上內容。
+- 原本散在 `C:\Users\Chi\Desktop\小朋友的英文冒險` 的角色/場景參考圖與 `冷笑話.txt`，一併搬進本專案的 `素材參考/` 子資料夾。這些檔案**沒有被 index.html 引用**（遊戲畫面全部用 emoji），純粹是開發時的參考素材。
+- Obsidian vault 裡「池的個人/應用程式設計/小朋友英文大冒險」的捷徑，原本誤指到舊的素材資料夾，已改指向這個新資料夾。
+- git remote、commit 歷史、GitHub Pages 部署都不受影響（這些只跟 `.git` 裡的遠端設定有關，跟本機路徑無關）。
+- 順手清掉一個殘留的 git worktree（`.claude/worktrees/affectionate-shamir-e01505`，舊背景作業留下的重複副本，內容早已併入 main，無資料遺失）。
+
+---
+
+## 最近完成的改動（2026-09-12）
+
+### 保險存檔（解決「誤觸返回鍵、畫面被關掉來不及存檔」）
+- 原本只有跳出返回鍵確認視窗、玩家按「是」才會呼叫 `saveSession()`，滑掉/關分頁/按 Home 鍵都不會存到。
+- 新增 `_autoSaveOnHide()`，掛在 `pagehide` 與 `visibilitychange`（`document.hidden`）事件上：**不管用什麼方式離開頁面，畫面被隱藏的當下就自動存檔**，不需要玩家做任何操作、不彈視窗。首頁（`screen-start`）不觸發，避免覆寫掉有效存檔。
+- 已用瀏覽器實測：模擬進地圖、改動 session 資料、觸發真正的 `visibilitychange` 事件，確認存檔正確寫入 localStorage。
+
+### Level 2 單字庫（143 字，架構重要變更）
+- **關鍵發現**：`startGame()` 原本不管哪個等級都只從 `ALL_WORD_IDS`（L1 的 175 字）抽單字，例句顯示也寫死「只有 Level 1 才顯示」——等於 L2~L6 就算選了，也只是重新排列 L1 的字，沒有真正的分級內容。
+- 新增 `LEVEL_WORD_IDS` 這個依關卡分流的單字池（`{1: ALL_WORD_IDS, 2: [...143個L2單字id]}`），`startGame()` 改成依 `gameState.player.level` 讀對應的池，沒有對應等級就退回 L1（L3~L6 目前還是這樣，等做完那幾關內容再各自加一筆）。
+- 移除「例句只有 Level 1 顯示」的寫死條件，改成「有例句資料就顯示」，L2 的例句現在能正常出現。
+- L2 涵蓋 11 個主題：時間星期(20)、天氣季節(12)、學校用品(15)、運動休閒(10)、情緒(8)、職業(6)、更多場所(16)、服裝(11)、更多食物(10)、更多動物(15)、更多動詞(20)，單字來源為 `words_1200_raw.txt`（扣掉 L1 已用的 175 字後還有 1033 字可用，L2 只先取用 143 字）。
+- 已用瀏覽器實測：L1 對照組（回歸測試，畫面/例句/測驗都正常）+ L2 全流程（單字池正確、3字一組、例句顯示、測驗選項正確從 L2 池抽，含錯誤選項），console 全程零錯誤。
 
 ---
 
@@ -69,6 +95,8 @@ gameState.progress     // 存檔：players[].learnedWordIds、sessionHistory…
 | `pmShowSession(playerIdx, sessionIdxStr)` | ~4700 | 遊戲中心顯示某局單字 ✅/❌ |
 | `exportWordDatabase()` | ~500 | 匯出 CSV |
 | `goHome()` | ~1440 | 回首頁（resetGame + initStart） |
+| `LEVEL_WORD_IDS` | SCENES 定義後 | **依關卡分流的單字池**，`{1: ALL_WORD_IDS, 2: [...]}`；`startGame()` 靠這個決定抽哪些字，沒有對應等級退回 L1。加 L3+ 內容時要在這裡加一筆 |
+| `_autoSaveOnHide()` | 檔尾（返回鍵攔截區塊旁） | 保險存檔，掛在 `pagehide`/`visibilitychange`，畫面被隱藏就自動存 session |
 
 ### TTS 相關
 ```javascript
@@ -131,7 +159,7 @@ const WORDS = [
 | 等級 | 單字數 | 句子 | 狀態 |
 |------|--------|------|------|
 | L1 | 175 | 350（每字2句） | ✅ 完成 |
-| L2 | — | ≤5字/句 | ❌ 待製作 |
+| L2 | 143 | 286（每字2句，每句≤5字） | ✅ 完成（2026-09-12） |
 | L3 | — | ≤6字/句 | ❌ 待製作 |
 | L4 | — | ≤7字/句 | ❌ 待製作 |
 | L5 | — | ≤10字/句 | ❌ 待製作 |
