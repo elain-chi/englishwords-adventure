@@ -26,6 +26,7 @@
 - 原本散在 `C:\Users\Chi\Desktop\小朋友的英文冒險` 的角色/場景參考圖與 `冷笑話.txt`，一併搬進本專案的 `素材參考/` 子資料夾。這些檔案**沒有被 index.html 引用**（遊戲畫面全部用 emoji），純粹是開發時的參考素材。
 - Obsidian vault 裡「池的個人/應用程式設計/小朋友英文大冒險」的捷徑，原本誤指到舊的素材資料夾，已改指向這個新資料夾。
 - git remote、commit 歷史、GitHub Pages 部署都不受影響（這些只跟 `.git` 裡的遠端設定有關，跟本機路徑無關）。
+- **哪些檔案進 git（2026-12-03 定）**：`words_1200_raw.txt`（做 L3～L6 的單字來源）、`.claude/launch.json`（本機伺服器設定，裡面寫死本機路徑，換電腦路徑不同要改）有上傳。`素材參考/`、`.claude/settings.local.json` 列在 `.gitignore` 不上傳（repo 公開、圖片多是網路圖；換電腦要用就自己用隨身碟或雲端硬碟搬）。
 - 順手清掉一個殘留的 git worktree（`.claude/worktrees/affectionate-shamir-e01505`，舊背景作業留下的重複副本，內容早已併入 main，無資料遺失）。
 
 ---

@@ -1,0 +1,6 @@
+# 本機權限設定（每台電腦各自的，不上傳）
+.claude/settings.local.json
+.claude/worktrees/
+
+# 開發參考圖片：遊戲沒用到，且多是網路圖，repo 公開不適合上傳
+素材參考/
