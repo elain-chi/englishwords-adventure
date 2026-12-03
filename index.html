@@ -684,12 +684,12 @@
         <div class="level-desc">待解鎖</div>
       </div>
       <div class="level-card locked" id="level5-card" onclick="selectLevel(5,this)">
-        <div class="level-emoji">🚧</div><div class="level-name">Level 5</div>
-        <div class="level-desc">尚未開放</div>
+        <div class="level-emoji">🔒</div><div class="level-name">Level 5</div>
+        <div class="level-desc">待解鎖</div>
       </div>
       <div class="level-card locked" id="level6-card" onclick="selectLevel(6,this)">
-        <div class="level-emoji">🚧</div><div class="level-name">Level 6</div>
-        <div class="level-desc">尚未開放</div>
+        <div class="level-emoji">🔒</div><div class="level-name">Level 6</div>
+        <div class="level-desc">待解鎖</div>
       </div>
     </div>
     <button class="btn btn-primary" id="btn-confirm-level" onclick="confirmLevel()" style="display:none;">
@@ -2056,7 +2056,7 @@ const SCENES = {
       { id:"L3_VB_017", english:"practice", chinese:"練習", emoji:"📝", category:"verb",
         sentences:[{en:"I practice English.",zh:"我練習英文。"},{en:"Practice every day.",zh:"每天練習。"}], letters:["p","r","a","c","t","i","c","e"] },
       { id:"L3_VB_018", english:"worry", chinese:"擔心", emoji:"😟", category:"verb",
-        sentences:[{en:"Don't worry.",zh:"別擔心。"},{en:"Mom worries about me.",zh:"媽媽擔心我。"}], letters:["w","o","r","r","y"] },
+        sentences:[{en:"Don't worry.",zh:"別擔心。"},{en:"I worry about my dog.",zh:"我擔心我的狗。"}], letters:["w","o","r","r","y"] },
       { id:"L3_VB_019", english:"guess", chinese:"猜", emoji:"🤔", category:"verb",
         sentences:[{en:"Guess what I have.",zh:"猜猜我有什麼。"},{en:"Can you guess?",zh:"你猜得到嗎？"}], letters:["g","u","e","s","s"] }
     ]
@@ -2447,6 +2447,620 @@ const SCENES = {
       { id:"L4_AJ_018", english:"bright", chinese:"明亮的", emoji:"🔆", category:"adjective",
         sentences:[{en:"The sun is very bright.",zh:"太陽非常明亮。"},{en:"My room is big and bright.",zh:"我的房間又大又明亮。"}], letters:["b","r","i","g","h","t"] }
     ]
+  },
+  // ===================================================
+  // LEVEL 5 單字庫（2026-12-03 新增，146字）
+  // ===================================================
+  scene_L5_time: {
+    id:"L5_TM", name:"時間與頻率", nameEn:"Time & How Often", emoji:"🕰️",
+    words: [
+      { id:"L5_TM_001", english:"always", chinese:"總是", emoji:"♾️", category:"time",
+        sentences:[{en:"I always brush my teeth before bed.",zh:"我睡前總是會刷牙。"},{en:"She is always happy to help.",zh:"她總是很樂意幫忙。"}], letters:["a","l","w","a","y","s"] },
+      { id:"L5_TM_002", english:"often", chinese:"常常", emoji:"🔁", category:"time",
+        sentences:[{en:"I often play in the park.",zh:"我常常在公園玩。"},{en:"We often eat dinner together.",zh:"我們常常一起吃晚餐。"}], letters:["o","f","t","e","n"] },
+      { id:"L5_TM_003", english:"sometimes", chinese:"有時候", emoji:"🌗", category:"time",
+        sentences:[{en:"Sometimes I walk to school.",zh:"有時候我走路上學。"},{en:"It sometimes rains in the afternoon.",zh:"下午有時候會下雨。"}], letters:["s","o","m","e","t","i","m","e","s"] },
+      { id:"L5_TM_004", english:"seldom", chinese:"很少", emoji:"🐌", category:"time",
+        sentences:[{en:"I seldom eat candy.",zh:"我很少吃糖果。"},{en:"Grandpa seldom watches TV.",zh:"爺爺很少看電視。"}], letters:["s","e","l","d","o","m"] },
+      { id:"L5_TM_005", english:"never", chinese:"從不", emoji:"🚫", category:"time",
+        sentences:[{en:"I never tell lies.",zh:"我從不說謊。"},{en:"Never play near the river.",zh:"絕對不要在河邊玩。"}], letters:["n","e","v","e","r"] },
+      { id:"L5_TM_006", english:"once", chinese:"一次", emoji:"1️⃣", category:"time",
+        sentences:[{en:"I go swimming once a week.",zh:"我一星期游泳一次。"},{en:"I saw a whale once.",zh:"我曾經看過一次鯨魚。"}], letters:["o","n","c","e"] },
+      { id:"L5_TM_007", english:"again", chinese:"再一次", emoji:"🔄", category:"time",
+        sentences:[{en:"Please say it again.",zh:"請再說一次。"},{en:"Let's play the game again!",zh:"我們再玩一次遊戲吧！"}], letters:["a","g","a","i","n"] },
+      { id:"L5_TM_008", english:"already", chinese:"已經", emoji:"✔️", category:"time",
+        sentences:[{en:"I already finished my homework.",zh:"我已經寫完功課了。"},{en:"The bus has already left.",zh:"公車已經開走了。"}], letters:["a","l","r","e","a","d","y"] },
+      { id:"L5_TM_009", english:"soon", chinese:"很快", emoji:"⏩", category:"time",
+        sentences:[{en:"Dinner will be ready soon.",zh:"晚餐很快就好了。"},{en:"See you soon!",zh:"待會見！"}], letters:["s","o","o","n"] },
+      { id:"L5_TM_010", english:"now", chinese:"現在", emoji:"⏱️", category:"time",
+        sentences:[{en:"It is time to go now.",zh:"現在該走了。"},{en:"I am reading a book now.",zh:"我現在正在看書。"}], letters:["n","o","w"] },
+      { id:"L5_TM_011", english:"ago", chinese:"以前", emoji:"⏪", category:"time",
+        sentences:[{en:"I got my dog two years ago.",zh:"我兩年前得到我的狗。"},{en:"He left ten minutes ago.",zh:"他十分鐘前離開了。"}], letters:["a","g","o"] },
+      { id:"L5_TM_012", english:"finally", chinese:"終於", emoji:"🎊", category:"time",
+        sentences:[{en:"We finally got to the top!",zh:"我們終於到山頂了！"},{en:"The rain finally stopped.",zh:"雨終於停了。"}], letters:["f","i","n","a","l","l","y"] },
+      { id:"L5_TM_013", english:"yet", chinese:"還（沒）", emoji:"⏳", category:"time",
+        sentences:[{en:"I have not eaten lunch yet.",zh:"我還沒吃午餐。"},{en:"Is dinner ready yet?",zh:"晚餐好了嗎？"}], letters:["y","e","t"] },
+      { id:"L5_TM_014", english:"still", chinese:"仍然", emoji:"🧘", category:"time",
+        sentences:[{en:"I am still hungry.",zh:"我還是很餓。"},{en:"She is still sleeping.",zh:"她還在睡覺。"}], letters:["s","t","i","l","l"] },
+      { id:"L5_TM_015", english:"noon", chinese:"中午", emoji:"🕛", category:"time",
+        sentences:[{en:"We eat lunch at noon.",zh:"我們中午吃午餐。"},{en:"It is very hot at noon.",zh:"中午非常熱。"}], letters:["n","o","o","n"] },
+      { id:"L5_TM_016", english:"o'clock", chinese:"……點鐘", emoji:"🕗", category:"time",
+        sentences:[{en:"I get up at seven o'clock.",zh:"我七點起床。"},{en:"School starts at eight o'clock.",zh:"學校八點開始上課。"}], letters:["o","c","l","o","c","k"] },
+      { id:"L5_TM_017", english:"past", chinese:"過去／經過", emoji:"🔙", category:"time",
+        sentences:[{en:"It is half past three.",zh:"現在是三點半。"},{en:"We walk past the bakery.",zh:"我們走過麵包店。"}], letters:["p","a","s","t"] },
+      { id:"L5_TM_018", english:"future", chinese:"未來", emoji:"🔮", category:"time",
+        sentences:[{en:"I want to be a doctor in the future.",zh:"我未來想當醫生。"},{en:"Robots will help us in the future.",zh:"機器人未來會幫助我們。"}], letters:["f","u","t","u","r","e"] }
+    ]
+  },
+  scene_L5_ideas: {
+    id:"L5_ID", name:"想法與生活", nameEn:"Ideas & Life", emoji:"💡",
+    words: [
+      { id:"L5_ID_001", english:"age", chinese:"年齡", emoji:"🎂", category:"life",
+        sentences:[{en:"What is your age?",zh:"你幾歲？"},{en:"Kids at my age like games.",zh:"我這個年紀的小孩喜歡玩遊戲。"}], letters:["a","g","e"] },
+      { id:"L5_ID_002", english:"art", chinese:"藝術／美術", emoji:"🎨", category:"life",
+        sentences:[{en:"Art is my favorite class.",zh:"美術是我最喜歡的課。"},{en:"We see many paintings at the art show.",zh:"我們在美術展看到很多畫。"}], letters:["a","r","t"] },
+      { id:"L5_ID_003", english:"business", chinese:"生意／商業", emoji:"📈", category:"life",
+        sentences:[{en:"My uncle has a small business.",zh:"我叔叔做小生意。"},{en:"Dad goes to Japan on business.",zh:"爸爸去日本出差。"}], letters:["b","u","s","i","n","e","s","s"] },
+      { id:"L5_ID_004", english:"chance", chinese:"機會", emoji:"🎲", category:"life",
+        sentences:[{en:"Give me one more chance, please.",zh:"請再給我一次機會。"},{en:"This is a good chance to learn.",zh:"這是學習的好機會。"}], letters:["c","h","a","n","c","e"] },
+      { id:"L5_ID_005", english:"example", chinese:"例子", emoji:"📋", category:"life",
+        sentences:[{en:"Can you give me an example?",zh:"你可以舉個例子嗎？"},{en:"The teacher shows us an example.",zh:"老師給我們看一個例子。"}], letters:["e","x","a","m","p","l","e"] },
+      { id:"L5_ID_006", english:"experience", chinese:"經驗／經歷", emoji:"🧗", category:"life",
+        sentences:[{en:"Camping was a fun experience.",zh:"露營是一次好玩的經歷。"},{en:"He has a lot of experience.",zh:"他經驗很豐富。"}], letters:["e","x","p","e","r","i","e","n","c","e"] },
+      { id:"L5_ID_007", english:"fact", chinese:"事實", emoji:"📌", category:"life",
+        sentences:[{en:"Here is a fun fact about cats.",zh:"這裡有一個關於貓的有趣事實。"},{en:"Is that a fact or a story?",zh:"那是事實還是故事？"}], letters:["f","a","c","t"] },
+      { id:"L5_ID_008", english:"habit", chinese:"習慣", emoji:"🪥", category:"life",
+        sentences:[{en:"Reading every day is a good habit.",zh:"每天閱讀是好習慣。"},{en:"Biting nails is a bad habit.",zh:"咬指甲是壞習慣。"}], letters:["h","a","b","i","t"] },
+      { id:"L5_ID_009", english:"health", chinese:"健康", emoji:"🍎", category:"life",
+        sentences:[{en:"Sleep is good for your health.",zh:"睡覺對健康很好。"},{en:"Health is more important than money.",zh:"健康比錢更重要。"}], letters:["h","e","a","l","t","h"] },
+      { id:"L5_ID_010", english:"interest", chinese:"興趣", emoji:"⭐", category:"life",
+        sentences:[{en:"My interest is drawing.",zh:"我的興趣是畫畫。"},{en:"He shows interest in music.",zh:"他對音樂有興趣。"}], letters:["i","n","t","e","r","e","s","t"] },
+      { id:"L5_ID_011", english:"job", chinese:"工作", emoji:"💼", category:"life",
+        sentences:[{en:"My mom has a new job.",zh:"我媽媽有新工作。"},{en:"Good job, everyone!",zh:"大家做得好！"}], letters:["j","o","b"] },
+      { id:"L5_ID_012", english:"joy", chinese:"快樂／喜悅", emoji:"😁", category:"life",
+        sentences:[{en:"Her face is full of joy.",zh:"她的臉上充滿喜悅。"},{en:"Music brings us joy.",zh:"音樂帶給我們快樂。"}], letters:["j","o","y"] },
+      { id:"L5_ID_013", english:"mistake", chinese:"錯誤", emoji:"❌", category:"life",
+        sentences:[{en:"Everyone makes mistakes.",zh:"每個人都會犯錯。"},{en:"I found a mistake in my homework.",zh:"我在功課裡找到一個錯誤。"}], letters:["m","i","s","t","a","k","e"] },
+      { id:"L5_ID_014", english:"moment", chinese:"片刻／時刻", emoji:"⏲️", category:"life",
+        sentences:[{en:"Please wait a moment.",zh:"請稍等一下。"},{en:"This is a happy moment.",zh:"這是快樂的時刻。"}], letters:["m","o","m","e","n","t"] },
+      { id:"L5_ID_015", english:"news", chinese:"新聞／消息", emoji:"📰", category:"life",
+        sentences:[{en:"Dad watches the news every night.",zh:"爸爸每天晚上看新聞。"},{en:"I have good news for you!",zh:"我有好消息要告訴你！"}], letters:["n","e","w","s"] },
+      { id:"L5_ID_016", english:"plan", chinese:"計畫", emoji:"🧭", category:"life",
+        sentences:[{en:"What is your plan for Sunday?",zh:"你星期天有什麼計畫？"},{en:"We plan a trip to the beach.",zh:"我們計畫去海邊玩。"}], letters:["p","l","a","n"] },
+      { id:"L5_ID_017", english:"pleasure", chinese:"樂趣／榮幸", emoji:"😌", category:"life",
+        sentences:[{en:"It is my pleasure to help you.",zh:"能幫你是我的榮幸。"},{en:"Reading gives me great pleasure.",zh:"閱讀帶給我很大的樂趣。"}], letters:["p","l","e","a","s","u","r","e"] },
+      { id:"L5_ID_018", english:"story", chinese:"故事", emoji:"📖", category:"life",
+        sentences:[{en:"Mom tells me a story every night.",zh:"媽媽每天晚上講故事給我聽。"},{en:"This story has a happy ending.",zh:"這個故事有快樂的結局。"}], letters:["s","t","o","r","y"] },
+      { id:"L5_ID_019", english:"subject", chinese:"科目", emoji:"📚", category:"life",
+        sentences:[{en:"What is your favorite subject?",zh:"你最喜歡的科目是什麼？"},{en:"Math is my best subject.",zh:"數學是我最拿手的科目。"}], letters:["s","u","b","j","e","c","t"] },
+      { id:"L5_ID_020", english:"surprise", chinese:"驚喜", emoji:"🎉", category:"life",
+        sentences:[{en:"We have a surprise for Mom.",zh:"我們要給媽媽一個驚喜。"},{en:"What a nice surprise!",zh:"真是個美好的驚喜！"}], letters:["s","u","r","p","r","i","s","e"] },
+      { id:"L5_ID_021", english:"voice", chinese:"聲音（嗓音）", emoji:"🗣️", category:"life",
+        sentences:[{en:"She has a sweet voice.",zh:"她的聲音很甜美。"},{en:"Please use a quiet voice in class.",zh:"上課時請小聲說話。"}], letters:["v","o","i","c","e"] },
+      { id:"L5_ID_022", english:"word", chinese:"字／單字", emoji:"🔤", category:"life",
+        sentences:[{en:"I learn five new words today.",zh:"我今天學了五個新單字。"},{en:"What does this word mean?",zh:"這個字是什麼意思？"}], letters:["w","o","r","d"] },
+      { id:"L5_ID_023", english:"world", chinese:"世界", emoji:"🌍", category:"life",
+        sentences:[{en:"I want to travel around the world.",zh:"我想環遊世界。"},{en:"There are many animals in the world.",zh:"世界上有很多動物。"}], letters:["w","o","r","l","d"] }
+    ]
+  },
+  scene_L5_people: {
+    id:"L5_PP", name:"各種人物", nameEn:"People", emoji:"🧑",
+    words: [
+      { id:"L5_PP_001", english:"person", chinese:"人", emoji:"🧍", category:"people",
+        sentences:[{en:"She is a kind person.",zh:"她是一個親切的人。"},{en:"Each person gets one cookie.",zh:"每個人拿一片餅乾。"}], letters:["p","e","r","s","o","n"] },
+      { id:"L5_PP_002", english:"man", chinese:"男人", emoji:"👨", category:"people",
+        sentences:[{en:"The man is very tall.",zh:"那個男人很高。"},{en:"A man is selling balloons.",zh:"一個男人在賣氣球。"}], letters:["m","a","n"] },
+      { id:"L5_PP_003", english:"kid", chinese:"小孩", emoji:"🧒", category:"people",
+        sentences:[{en:"The kids play in the yard.",zh:"孩子們在院子裡玩。"},{en:"I am just a kid.",zh:"我只是個小孩。"}], letters:["k","i","d"] },
+      { id:"L5_PP_004", english:"guy", chinese:"傢伙／人", emoji:"🙋‍♂️", category:"people",
+        sentences:[{en:"He is a nice guy.",zh:"他是個好人。"},{en:"Hey guys, come and look!",zh:"嘿各位，快來看！"}], letters:["g","u","y"] },
+      { id:"L5_PP_005", english:"player", chinese:"選手／玩家", emoji:"⛹️", category:"people",
+        sentences:[{en:"He is the best player on the team.",zh:"他是隊上最好的選手。"},{en:"The game needs four players.",zh:"這個遊戲需要四個玩家。"}], letters:["p","l","a","y","e","r"] },
+      { id:"L5_PP_006", english:"princess", chinese:"公主", emoji:"👸", category:"people",
+        sentences:[{en:"The princess lives in a castle.",zh:"公主住在城堡裡。"},{en:"She dresses up like a princess.",zh:"她打扮得像公主一樣。"}], letters:["p","r","i","n","c","e","s","s"] },
+      { id:"L5_PP_007", english:"foreigner", chinese:"外國人", emoji:"🧳", category:"people",
+        sentences:[{en:"A foreigner asks me the way.",zh:"一個外國人向我問路。"},{en:"The foreigner speaks good Chinese.",zh:"那個外國人中文說得很好。"}], letters:["f","o","r","e","i","g","n","e","r"] },
+      { id:"L5_PP_008", english:"ghost", chinese:"鬼", emoji:"👻", category:"people",
+        sentences:[{en:"I am not afraid of ghosts.",zh:"我不怕鬼。"},{en:"The ghost story is scary.",zh:"這個鬼故事很可怕。"}], letters:["g","h","o","s","t"] },
+      { id:"L5_PP_009", english:"giant", chinese:"巨人", emoji:"🧌", category:"people",
+        sentences:[{en:"The giant lives on a hill.",zh:"巨人住在山丘上。"},{en:"The giant has very big feet.",zh:"巨人有很大的腳。"}], letters:["g","i","a","n","t"] },
+      { id:"L5_PP_010", english:"pet", chinese:"寵物", emoji:"🐕", category:"people",
+        sentences:[{en:"Do you have a pet?",zh:"你有養寵物嗎？"},{en:"My pet is a little rabbit.",zh:"我的寵物是一隻小兔子。"}], letters:["p","e","t"] }
+    ]
+  },
+  scene_L5_things: {
+    id:"L5_TH", name:"生活中的東西", nameEn:"Things Around Us", emoji:"🧾",
+    words: [
+      { id:"L5_TH_001", english:"price", chinese:"價格", emoji:"🏷️", category:"thing",
+        sentences:[{en:"What is the price of this toy?",zh:"這個玩具多少錢？"},{en:"The price is too high.",zh:"價格太高了。"}], letters:["p","r","i","c","e"] },
+      { id:"L5_TH_002", english:"prize", chinese:"獎品", emoji:"🏆", category:"thing",
+        sentences:[{en:"I won first prize!",zh:"我得了第一名！"},{en:"The prize is a big teddy bear.",zh:"獎品是一隻大泰迪熊。"}], letters:["p","r","i","z","e"] },
+      { id:"L5_TH_003", english:"program", chinese:"節目／程式", emoji:"📺", category:"thing",
+        sentences:[{en:"This TV program is funny.",zh:"這個電視節目很好笑。"},{en:"I watch a cartoon program.",zh:"我看卡通節目。"}], letters:["p","r","o","g","r","a","m"] },
+      { id:"L5_TH_004", english:"sale", chinese:"拍賣／特價", emoji:"🛍️", category:"thing",
+        sentences:[{en:"The shoes are on sale.",zh:"鞋子在特價。"},{en:"The store has a big sale today.",zh:"這家店今天大拍賣。"}], letters:["s","a","l","e"] },
+      { id:"L5_TH_005", english:"picture", chinese:"圖畫／照片", emoji:"🖼️", category:"thing",
+        sentences:[{en:"I draw a picture of my cat.",zh:"我畫了一張我的貓。"},{en:"Can I take a picture?",zh:"我可以拍張照嗎？"}], letters:["p","i","c","t","u","r","e"] },
+      { id:"L5_TH_006", english:"list", chinese:"清單", emoji:"📃", category:"thing",
+        sentences:[{en:"Mom makes a shopping list.",zh:"媽媽寫了一張購物清單。"},{en:"Put your name on the list.",zh:"把你的名字寫在清單上。"}], letters:["l","i","s","t"] },
+      { id:"L5_TH_007", english:"meal", chinese:"一餐", emoji:"🍱", category:"thing",
+        sentences:[{en:"Breakfast is my favorite meal.",zh:"早餐是我最喜歡的一餐。"},{en:"We eat three meals a day.",zh:"我們一天吃三餐。"}], letters:["m","e","a","l"] },
+      { id:"L5_TH_008", english:"meeting", chinese:"會議", emoji:"🗓️", category:"thing",
+        sentences:[{en:"Dad has a meeting today.",zh:"爸爸今天要開會。"},{en:"The class meeting starts at nine.",zh:"班會九點開始。"}], letters:["m","e","e","t","i","n","g"] },
+      { id:"L5_TH_009", english:"menu", chinese:"菜單", emoji:"📜", category:"thing",
+        sentences:[{en:"Can I see the menu, please?",zh:"可以給我看菜單嗎？"},{en:"Pizza is on the menu.",zh:"菜單上有披薩。"}], letters:["m","e","n","u"] },
+      { id:"L5_TH_010", english:"group", chinese:"組／群", emoji:"👥", category:"thing",
+        sentences:[{en:"We work in groups of four.",zh:"我們四個人一組。"},{en:"A group of birds flies by.",zh:"一群鳥飛過去。"}], letters:["g","r","o","u","p"] },
+      { id:"L5_TH_011", english:"traffic", chinese:"交通", emoji:"🚦", category:"thing",
+        sentences:[{en:"The traffic is bad today.",zh:"今天交通很亂。"},{en:"Stop at the traffic light.",zh:"在紅綠燈前停下來。"}], letters:["t","r","a","f","f","i","c"] },
+      { id:"L5_TH_012", english:"garbage", chinese:"垃圾", emoji:"🗑️", category:"thing",
+        sentences:[{en:"Please take out the garbage.",zh:"請把垃圾拿出去倒。"},{en:"Put the garbage in the can.",zh:"把垃圾丟進垃圾桶。"}], letters:["g","a","r","b","a","g","e"] },
+      { id:"L5_TH_013", english:"e-mail", chinese:"電子郵件", emoji:"📧", category:"thing",
+        sentences:[{en:"I send an e-mail to my teacher.",zh:"我寄電子郵件給老師。"},{en:"Did you get my e-mail?",zh:"你有收到我的電子郵件嗎？"}], letters:["e","m","a","i","l"] },
+      { id:"L5_TH_014", english:"mail", chinese:"郵件", emoji:"📬", category:"thing",
+        sentences:[{en:"The mail comes every morning.",zh:"郵件每天早上送來。"},{en:"I got some mail from Grandma.",zh:"我收到奶奶寄來的信。"}], letters:["m","a","i","l"] },
+      { id:"L5_TH_015", english:"note", chinese:"筆記／便條", emoji:"🗒️", category:"thing",
+        sentences:[{en:"I leave a note for Mom.",zh:"我留了一張便條給媽媽。"},{en:"Take notes in class.",zh:"上課要做筆記。"}], letters:["n","o","t","e"] },
+      { id:"L5_TH_016", english:"glass", chinese:"玻璃杯", emoji:"🥛", category:"thing",
+        sentences:[{en:"I drink a glass of milk.",zh:"我喝一杯牛奶。"},{en:"Be careful, the glass can break.",zh:"小心，玻璃杯會破。"}], letters:["g","l","a","s","s"] },
+      { id:"L5_TH_017", english:"seat", chinese:"座位", emoji:"💺", category:"thing",
+        sentences:[{en:"Please take a seat.",zh:"請坐。"},{en:"This seat is for old people.",zh:"這個座位是給老人坐的。"}], letters:["s","e","a","t"] },
+      { id:"L5_TH_018", english:"bench", chinese:"長椅", emoji:"🪑", category:"thing",
+        sentences:[{en:"We sit on a bench in the park.",zh:"我們坐在公園的長椅上。"},{en:"The bench is wet.",zh:"長椅是濕的。"}], letters:["b","e","n","c","h"] },
+      { id:"L5_TH_019", english:"floor", chinese:"地板／樓層", emoji:"🟫", category:"thing",
+        sentences:[{en:"My toys are on the floor.",zh:"我的玩具在地板上。"},{en:"We live on the third floor.",zh:"我們住在三樓。"}], letters:["f","l","o","o","r"] },
+      { id:"L5_TH_020", english:"cage", chinese:"籠子", emoji:"🐦", category:"thing",
+        sentences:[{en:"The bird is in a cage.",zh:"鳥在籠子裡。"},{en:"Please close the cage door.",zh:"請把籠子的門關上。"}], letters:["c","a","g","e"] },
+      { id:"L5_TH_021", english:"clothes", chinese:"衣服", emoji:"👚", category:"thing",
+        sentences:[{en:"Put on your clothes.",zh:"把衣服穿上。"},{en:"I wash my clothes on Sunday.",zh:"我星期天洗衣服。"}], letters:["c","l","o","t","h","e","s"] },
+      { id:"L5_TH_022", english:"bath", chinese:"洗澡", emoji:"🛀", category:"thing",
+        sentences:[{en:"I take a bath every night.",zh:"我每天晚上洗澡。"},{en:"The baby likes her bath.",zh:"小寶寶喜歡洗澡。"}], letters:["b","a","t","h"] }
+    ]
+  },
+  scene_L5_measure: {
+    id:"L5_MS", name:"形狀與單位", nameEn:"Shapes & Units", emoji:"📏",
+    words: [
+      { id:"L5_MS_001", english:"size", chinese:"尺寸", emoji:"📐", category:"measure",
+        sentences:[{en:"What size are your shoes?",zh:"你的鞋子穿幾號？"},{en:"The two boxes are the same size.",zh:"兩個箱子一樣大。"}], letters:["s","i","z","e"] },
+      { id:"L5_MS_002", english:"shape", chinese:"形狀", emoji:"🔷", category:"measure",
+        sentences:[{en:"What shape is the clock?",zh:"時鐘是什麼形狀？"},{en:"The cookie is in the shape of a star.",zh:"餅乾是星星的形狀。"}], letters:["s","h","a","p","e"] },
+      { id:"L5_MS_003", english:"side", chinese:"邊／側", emoji:"◀️", category:"measure",
+        sentences:[{en:"A square has four sides.",zh:"正方形有四個邊。"},{en:"Walk on the left side.",zh:"走在左邊。"}], letters:["s","i","d","e"] },
+      { id:"L5_MS_004", english:"line", chinese:"線／隊伍", emoji:"➖", category:"measure",
+        sentences:[{en:"Draw a straight line.",zh:"畫一條直線。"},{en:"Please wait in line.",zh:"請排隊等候。"}], letters:["l","i","n","e"] },
+      { id:"L5_MS_005", english:"circle", chinese:"圓形", emoji:"⭕", category:"measure",
+        sentences:[{en:"Draw a big circle.",zh:"畫一個大圓。"},{en:"We sit in a circle.",zh:"我們坐成一個圓圈。"}], letters:["c","i","r","c","l","e"] },
+      { id:"L5_MS_006", english:"square", chinese:"正方形／廣場", emoji:"🟦", category:"measure",
+        sentences:[{en:"The box is a square.",zh:"這個盒子是正方形的。"},{en:"Many people are in the square.",zh:"廣場上有很多人。"}], letters:["s","q","u","a","r","e"] },
+      { id:"L5_MS_007", english:"center", chinese:"中心", emoji:"🎯", category:"measure",
+        sentences:[{en:"Put the cake in the center.",zh:"把蛋糕放在中間。"},{en:"We go to the shopping center.",zh:"我們去購物中心。"}], letters:["c","e","n","t","e","r"] },
+      { id:"L5_MS_008", english:"centimeter", chinese:"公分", emoji:"📏", category:"measure",
+        sentences:[{en:"The pencil is ten centimeters long.",zh:"這支鉛筆長十公分。"},{en:"I grow two centimeters this year.",zh:"我今年長高兩公分。"}], letters:["c","e","n","t","i","m","e","t","e","r"] },
+      { id:"L5_MS_009", english:"gram", chinese:"公克", emoji:"⚖️", category:"measure",
+        sentences:[{en:"This apple is two hundred grams.",zh:"這顆蘋果兩百公克。"},{en:"Add fifty grams of sugar.",zh:"加五十公克的糖。"}], letters:["g","r","a","m"] },
+      { id:"L5_MS_010", english:"dollar", chinese:"元", emoji:"💲", category:"measure",
+        sentences:[{en:"This book is one hundred dollars.",zh:"這本書一百元。"},{en:"I have five dollars.",zh:"我有五塊錢。"}], letters:["d","o","l","l","a","r"] },
+      { id:"L5_MS_011", english:"cent", chinese:"分（錢）", emoji:"🪙", category:"measure",
+        sentences:[{en:"One dollar has one hundred cents.",zh:"一元等於一百分。"},{en:"The candy costs fifty cents.",zh:"這顆糖果五十分錢。"}], letters:["c","e","n","t"] },
+      { id:"L5_MS_012", english:"number", chinese:"數字／號碼", emoji:"#️⃣", category:"measure",
+        sentences:[{en:"What is your phone number?",zh:"你的電話號碼是幾號？"},{en:"Seven is my lucky number.",zh:"七是我的幸運數字。"}], letters:["n","u","m","b","e","r"] }
+    ]
+  },
+  scene_L5_verbs: {
+    id:"L5_VB", name:"進階動詞", nameEn:"More Verbs", emoji:"🧠",
+    words: [
+      { id:"L5_VB_001", english:"appear", chinese:"出現", emoji:"🌟", category:"verb",
+        sentences:[{en:"A rainbow appears after the rain.",zh:"雨後出現了彩虹。"},{en:"The cat appears at the door.",zh:"貓出現在門口。"}], letters:["a","p","p","e","a","r"] },
+      { id:"L5_VB_002", english:"ask", chinese:"問", emoji:"🙋", category:"verb",
+        sentences:[{en:"Can I ask you a question?",zh:"我可以問你一個問題嗎？"},{en:"Ask Mom for help.",zh:"請媽媽幫忙。"}], letters:["a","s","k"] },
+      { id:"L5_VB_003", english:"believe", chinese:"相信", emoji:"🤞", category:"verb",
+        sentences:[{en:"I believe you.",zh:"我相信你。"},{en:"Do you believe in magic?",zh:"你相信魔法嗎？"}], letters:["b","e","l","i","e","v","e"] },
+      { id:"L5_VB_004", english:"blow", chinese:"吹", emoji:"🌬️", category:"verb",
+        sentences:[{en:"Blow out the candles!",zh:"把蠟燭吹熄！"},{en:"The wind blows very hard.",zh:"風吹得很大。"}], letters:["b","l","o","w"] },
+      { id:"L5_VB_005", english:"break", chinese:"打破／休息", emoji:"💔", category:"verb",
+        sentences:[{en:"Don't break the glass.",zh:"別打破玻璃杯。"},{en:"Let's take a short break.",zh:"我們休息一下吧。"}], letters:["b","r","e","a","k"] },
+      { id:"L5_VB_006", english:"care", chinese:"關心／照顧", emoji:"🤗", category:"verb",
+        sentences:[{en:"I care about my friends.",zh:"我關心我的朋友。"},{en:"She takes care of her little brother.",zh:"她照顧她的弟弟。"}], letters:["c","a","r","e"] },
+      { id:"L5_VB_007", english:"check", chinese:"檢查", emoji:"🔍", category:"verb",
+        sentences:[{en:"Check your answers again.",zh:"再檢查一次你的答案。"},{en:"The doctor checks my eyes.",zh:"醫生檢查我的眼睛。"}], letters:["c","h","e","c","k"] },
+      { id:"L5_VB_008", english:"cheer", chinese:"歡呼／加油", emoji:"📣", category:"verb",
+        sentences:[{en:"We cheer for our team.",zh:"我們為我們的隊伍加油。"},{en:"Everyone cheers at the end.",zh:"最後大家都歡呼。"}], letters:["c","h","e","e","r"] },
+      { id:"L5_VB_009", english:"decide", chinese:"決定", emoji:"🤔", category:"verb",
+        sentences:[{en:"I can't decide what to eat.",zh:"我決定不了要吃什麼。"},{en:"We decide to go to the zoo.",zh:"我們決定去動物園。"}], letters:["d","e","c","i","d","e"] },
+      { id:"L5_VB_010", english:"enter", chinese:"進入", emoji:"🚪", category:"verb",
+        sentences:[{en:"Please enter the room quietly.",zh:"請安靜地進入房間。"},{en:"Knock before you enter.",zh:"進來前先敲門。"}], letters:["e","n","t","e","r"] },
+      { id:"L5_VB_011", english:"fail", chinese:"失敗／不及格", emoji:"📉", category:"verb",
+        sentences:[{en:"Don't be sad if you fail.",zh:"失敗了也別難過。"},{en:"He failed but tried again.",zh:"他失敗了，但又再試一次。"}], letters:["f","a","i","l"] },
+      { id:"L5_VB_012", english:"feel", chinese:"感覺", emoji:"💗", category:"verb",
+        sentences:[{en:"I feel happy today.",zh:"我今天覺得很開心。"},{en:"How do you feel?",zh:"你覺得怎麼樣？"}], letters:["f","e","e","l"] },
+      { id:"L5_VB_013", english:"give", chinese:"給", emoji:"🎁", category:"verb",
+        sentences:[{en:"Give me the ball, please.",zh:"請把球給我。"},{en:"I give Mom a hug.",zh:"我給媽媽一個擁抱。"}], letters:["g","i","v","e"] },
+      { id:"L5_VB_014", english:"happen", chinese:"發生", emoji:"💥", category:"verb",
+        sentences:[{en:"What happened to your arm?",zh:"你的手臂怎麼了？"},{en:"Good things happen to good people.",zh:"好人會有好事發生。"}], letters:["h","a","p","p","e","n"] },
+      { id:"L5_VB_015", english:"hope", chinese:"希望", emoji:"🌠", category:"verb",
+        sentences:[{en:"I hope it will be sunny tomorrow.",zh:"我希望明天是晴天。"},{en:"We hope to see you soon.",zh:"我們希望很快見到你。"}], letters:["h","o","p","e"] },
+      { id:"L5_VB_016", english:"know", chinese:"知道", emoji:"💡", category:"verb",
+        sentences:[{en:"I know the answer!",zh:"我知道答案！"},{en:"Do you know her name?",zh:"你知道她的名字嗎？"}], letters:["k","n","o","w"] },
+      { id:"L5_VB_017", english:"leave", chinese:"離開", emoji:"🚶", category:"verb",
+        sentences:[{en:"We leave home at seven.",zh:"我們七點出門。"},{en:"Please don't leave me alone.",zh:"請不要留我一個人。"}], letters:["l","e","a","v","e"] },
+      { id:"L5_VB_018", english:"meet", chinese:"遇見／見面", emoji:"🤝", category:"verb",
+        sentences:[{en:"Nice to meet you.",zh:"很高興認識你。"},{en:"Let's meet at the park.",zh:"我們在公園見面吧。"}], letters:["m","e","e","t"] },
+      { id:"L5_VB_019", english:"pass", chinese:"傳遞／通過", emoji:"🏈", category:"verb",
+        sentences:[{en:"Please pass me the salt.",zh:"請把鹽遞給我。"},{en:"I passed the test!",zh:"我考試通過了！"}], letters:["p","a","s","s"] },
+      { id:"L5_VB_020", english:"prepare", chinese:"準備", emoji:"🧑‍🍳", category:"verb",
+        sentences:[{en:"Mom prepares dinner for us.",zh:"媽媽幫我們準備晚餐。"},{en:"Prepare your books for class.",zh:"把上課要用的書準備好。"}], letters:["p","r","e","p","a","r","e"] },
+      { id:"L5_VB_021", english:"put", chinese:"放", emoji:"📥", category:"verb",
+        sentences:[{en:"Put your shoes by the door.",zh:"把鞋子放在門邊。"},{en:"I put the book on the desk.",zh:"我把書放在桌上。"}], letters:["p","u","t"] },
+      { id:"L5_VB_022", english:"raise", chinese:"舉起", emoji:"🙌", category:"verb",
+        sentences:[{en:"Raise your hand to ask.",zh:"要發問請舉手。"},{en:"Raise your arms up high.",zh:"把手舉高。"}], letters:["r","a","i","s","e"] },
+      { id:"L5_VB_023", english:"rest", chinese:"休息", emoji:"🛌", category:"verb",
+        sentences:[{en:"You need to rest now.",zh:"你現在需要休息。"},{en:"We rest under a big tree.",zh:"我們在大樹下休息。"}], letters:["r","e","s","t"] },
+      { id:"L5_VB_024", english:"say", chinese:"說", emoji:"💬", category:"verb",
+        sentences:[{en:"What did you say?",zh:"你說什麼？"},{en:"Say thank you to Grandma.",zh:"跟奶奶說謝謝。"}], letters:["s","a","y"] },
+      { id:"L5_VB_025", english:"show", chinese:"給……看／表演", emoji:"🎪", category:"verb",
+        sentences:[{en:"Show me your new toy.",zh:"給我看你的新玩具。"},{en:"We go to a magic show.",zh:"我們去看魔術表演。"}], letters:["s","h","o","w"] },
+      { id:"L5_VB_026", english:"spend", chinese:"花費（時間、錢）", emoji:"💸", category:"verb",
+        sentences:[{en:"I spend my money on books.",zh:"我把錢花在買書上。"},{en:"We spend the weekend at the beach.",zh:"我們在海邊過週末。"}], letters:["s","p","e","n","d"] },
+      { id:"L5_VB_027", english:"talk", chinese:"說話", emoji:"🗨️", category:"verb",
+        sentences:[{en:"Don't talk in class.",zh:"上課不要說話。"},{en:"I talk to my friend on the phone.",zh:"我跟朋友講電話。"}], letters:["t","a","l","k"] },
+      { id:"L5_VB_028", english:"tell", chinese:"告訴", emoji:"👄", category:"verb",
+        sentences:[{en:"Tell me a story, please.",zh:"請講個故事給我聽。"},{en:"Don't tell anyone!",zh:"不要告訴任何人！"}], letters:["t","e","l","l"] },
+      { id:"L5_VB_029", english:"thank", chinese:"感謝", emoji:"🙏", category:"verb",
+        sentences:[{en:"Thank you for your help.",zh:"謝謝你的幫忙。"},{en:"I thank my teacher.",zh:"我感謝我的老師。"}], letters:["t","h","a","n","k"] },
+      { id:"L5_VB_030", english:"think", chinese:"想／認為", emoji:"💭", category:"verb",
+        sentences:[{en:"I think it will rain.",zh:"我想會下雨。"},{en:"Think before you speak.",zh:"說話前先想一想。"}], letters:["t","h","i","n","k"] },
+      { id:"L5_VB_031", english:"understand", chinese:"了解／聽懂", emoji:"🧩", category:"verb",
+        sentences:[{en:"I understand the question.",zh:"我聽懂這個問題了。"},{en:"Do you understand English?",zh:"你聽得懂英文嗎？"}], letters:["u","n","d","e","r","s","t","a","n","d"] }
+    ]
+  },
+  scene_L5_adj: {
+    id:"L5_AJ", name:"進階形容詞", nameEn:"More Describing Words", emoji:"🌈",
+    words: [
+      { id:"L5_AJ_001", english:"able", chinese:"能夠的", emoji:"💪", category:"adjective",
+        sentences:[{en:"I am able to swim now.",zh:"我現在會游泳了。"},{en:"Are you able to come tomorrow?",zh:"你明天能來嗎？"}], letters:["a","b","l","e"] },
+      { id:"L5_AJ_002", english:"beautiful", chinese:"美麗的", emoji:"🌸", category:"adjective",
+        sentences:[{en:"The flowers are beautiful.",zh:"花很美。"},{en:"What a beautiful day!",zh:"多美好的一天！"}], letters:["b","e","a","u","t","i","f","u","l"] },
+      { id:"L5_AJ_003", english:"convenient", chinese:"方便的", emoji:"🏪", category:"adjective",
+        sentences:[{en:"The MRT is very convenient.",zh:"捷運非常方便。"},{en:"Is Sunday convenient for you?",zh:"星期天你方便嗎？"}], letters:["c","o","n","v","e","n","i","e","n","t"] },
+      { id:"L5_AJ_004", english:"correct", chinese:"正確的", emoji:"✅", category:"adjective",
+        sentences:[{en:"Your answer is correct.",zh:"你的答案是正確的。"},{en:"Choose the correct word.",zh:"選出正確的字。"}], letters:["c","o","r","r","e","c","t"] },
+      { id:"L5_AJ_005", english:"clear", chinese:"清楚的／晴朗的", emoji:"☀️", category:"adjective",
+        sentences:[{en:"The sky is clear today.",zh:"今天天空很晴朗。"},{en:"The water is clear and clean.",zh:"水又清又乾淨。"}], letters:["c","l","e","a","r"] },
+      { id:"L5_AJ_006", english:"favorite", chinese:"最喜歡的", emoji:"❤️", category:"adjective",
+        sentences:[{en:"Blue is my favorite color.",zh:"藍色是我最喜歡的顏色。"},{en:"What is your favorite food?",zh:"你最喜歡的食物是什麼？"}], letters:["f","a","v","o","r","i","t","e"] },
+      { id:"L5_AJ_007", english:"fine", chinese:"好的／健康的", emoji:"🙂", category:"adjective",
+        sentences:[{en:"I am fine, thank you.",zh:"我很好，謝謝。"},{en:"The weather is fine today.",zh:"今天天氣很好。"}], letters:["f","i","n","e"] },
+      { id:"L5_AJ_008", english:"free", chinese:"自由的／免費的", emoji:"🆓", category:"adjective",
+        sentences:[{en:"The drinks are free.",zh:"飲料是免費的。"},{en:"Are you free this afternoon?",zh:"你今天下午有空嗎？"}], letters:["f","r","e","e"] },
+      { id:"L5_AJ_009", english:"great", chinese:"很棒的", emoji:"👏", category:"adjective",
+        sentences:[{en:"You did a great job!",zh:"你做得很棒！"},{en:"That is a great idea.",zh:"那是個好主意。"}], letters:["g","r","e","a","t"] },
+      { id:"L5_AJ_010", english:"hard-working", chinese:"認真的／勤勞的", emoji:"🐝", category:"adjective",
+        sentences:[{en:"She is a hard-working student.",zh:"她是一個認真的學生。"},{en:"Bees are very hard-working.",zh:"蜜蜂非常勤勞。"}], letters:["h","a","r","d","w","o","r","k","i","n","g"] },
+      { id:"L5_AJ_011", english:"helpful", chinese:"有幫助的", emoji:"🦸", category:"adjective",
+        sentences:[{en:"Thank you, you are very helpful.",zh:"謝謝，你幫了大忙。"},{en:"This book is very helpful.",zh:"這本書很有幫助。"}], letters:["h","e","l","p","f","u","l"] },
+      { id:"L5_AJ_012", english:"high", chinese:"高的", emoji:"🗻", category:"adjective",
+        sentences:[{en:"The mountain is very high.",zh:"這座山非常高。"},{en:"The bird flies high in the sky.",zh:"鳥在天空高高地飛。"}], letters:["h","i","g","h"] },
+      { id:"L5_AJ_013", english:"important", chinese:"重要的", emoji:"❗", category:"adjective",
+        sentences:[{en:"Sleep is very important.",zh:"睡覺非常重要。"},{en:"This is an important day.",zh:"今天是很重要的日子。"}], letters:["i","m","p","o","r","t","a","n","t"] },
+      { id:"L5_AJ_014", english:"interested", chinese:"感興趣的", emoji:"👀", category:"adjective",
+        sentences:[{en:"I am interested in space.",zh:"我對太空有興趣。"},{en:"Are you interested in music?",zh:"你對音樂有興趣嗎？"}], letters:["i","n","t","e","r","e","s","t","e","d"] },
+      { id:"L5_AJ_015", english:"large", chinese:"大的", emoji:"🐘", category:"adjective",
+        sentences:[{en:"An elephant is a large animal.",zh:"大象是很大的動物。"},{en:"I want a large cup of milk.",zh:"我想要一大杯牛奶。"}], letters:["l","a","r","g","e"] },
+      { id:"L5_AJ_016", english:"long", chinese:"長的", emoji:"🐍", category:"adjective",
+        sentences:[{en:"The snake is very long.",zh:"這條蛇非常長。"},{en:"She has long hair.",zh:"她有長頭髮。"}], letters:["l","o","n","g"] },
+      { id:"L5_AJ_017", english:"low", chinese:"低的", emoji:"🔻", category:"adjective",
+        sentences:[{en:"The table is too low.",zh:"這張桌子太低了。"},{en:"Speak in a low voice.",zh:"小聲說話。"}], letters:["l","o","w"] },
+      { id:"L5_AJ_018", english:"modern", chinese:"現代的", emoji:"🏙️", category:"adjective",
+        sentences:[{en:"This is a modern building.",zh:"這是一棟現代的建築。"},{en:"Modern phones can do many things.",zh:"現代的手機可以做很多事。"}], letters:["m","o","d","e","r","n"] },
+      { id:"L5_AJ_019", english:"possible", chinese:"可能的", emoji:"🤷", category:"adjective",
+        sentences:[{en:"Is it possible to finish today?",zh:"今天有可能做完嗎？"},{en:"Come as soon as possible.",zh:"請盡快過來。"}], letters:["p","o","s","s","i","b","l","e"] },
+      { id:"L5_AJ_020", english:"pretty", chinese:"漂亮的", emoji:"🎀", category:"adjective",
+        sentences:[{en:"What a pretty dress!",zh:"好漂亮的洋裝！"},{en:"The garden is very pretty.",zh:"花園非常漂亮。"}], letters:["p","r","e","t","t","y"] },
+      { id:"L5_AJ_021", english:"quick", chinese:"快速的", emoji:"⚡", category:"adjective",
+        sentences:[{en:"The rabbit is very quick.",zh:"兔子非常快。"},{en:"Let's have a quick lunch.",zh:"我們快速吃個午餐吧。"}], letters:["q","u","i","c","k"] },
+      { id:"L5_AJ_022", english:"ready", chinese:"準備好的", emoji:"🏁", category:"adjective",
+        sentences:[{en:"Are you ready to go?",zh:"你準備好出發了嗎？"},{en:"Dinner is ready!",zh:"晚餐好了！"}], letters:["r","e","a","d","y"] },
+      { id:"L5_AJ_023", english:"real", chinese:"真的", emoji:"💯", category:"adjective",
+        sentences:[{en:"Is that a real dog?",zh:"那是真的狗嗎？"},{en:"The story is real.",zh:"這個故事是真的。"}], letters:["r","e","a","l"] },
+      { id:"L5_AJ_024", english:"serious", chinese:"嚴肅的／嚴重的", emoji:"😐", category:"adjective",
+        sentences:[{en:"The teacher looks serious.",zh:"老師看起來很嚴肅。"},{en:"Is it a serious problem?",zh:"這是嚴重的問題嗎？"}], letters:["s","e","r","i","o","u","s"] },
+      { id:"L5_AJ_025", english:"special", chinese:"特別的", emoji:"✨", category:"adjective",
+        sentences:[{en:"Today is a special day.",zh:"今天是特別的日子。"},{en:"You are very special to me.",zh:"你對我來說很特別。"}], letters:["s","p","e","c","i","a","l"] },
+      { id:"L5_AJ_026", english:"successful", chinese:"成功的", emoji:"🥇", category:"adjective",
+        sentences:[{en:"The party was very successful.",zh:"派對非常成功。"},{en:"He is a successful businessman.",zh:"他是一位成功的商人。"}], letters:["s","u","c","c","e","s","s","f","u","l"] },
+      { id:"L5_AJ_027", english:"true", chinese:"真實的", emoji:"🟢", category:"adjective",
+        sentences:[{en:"Is it true?",zh:"那是真的嗎？"},{en:"This is a true story.",zh:"這是一個真實的故事。"}], letters:["t","r","u","e"] },
+      { id:"L5_AJ_028", english:"unhappy", chinese:"不開心的", emoji:"☹️", category:"adjective",
+        sentences:[{en:"The boy looks unhappy.",zh:"那個男孩看起來不開心。"},{en:"Why are you unhappy today?",zh:"你今天為什麼不開心？"}], letters:["u","n","h","a","p","p","y"] },
+      { id:"L5_AJ_029", english:"wise", chinese:"有智慧的", emoji:"🦉", category:"adjective",
+        sentences:[{en:"The old owl is very wise.",zh:"老貓頭鷹非常有智慧。"},{en:"Grandpa is a wise man.",zh:"爺爺是一位有智慧的人。"}], letters:["w","i","s","e"] },
+      { id:"L5_AJ_030", english:"tidy", chinese:"整齊的", emoji:"🧹", category:"adjective",
+        sentences:[{en:"Keep your room tidy.",zh:"保持房間整齊。"},{en:"Her desk is always tidy.",zh:"她的書桌總是很整齊。"}], letters:["t","i","d","y"] }
+    ]
+  },
+  // ===================================================
+  // LEVEL 6 單字庫（2026-12-03 新增，118字）
+  // ===================================================
+  scene_L6_pronouns: {
+    id:"L6_PR", name:"人稱代名詞", nameEn:"People Words", emoji:"🙋",
+    words: [
+      { id:"L6_PR_001", english:"I", chinese:"我", emoji:"🙋", category:"pronoun",
+        sentences:[{en:"I like ice cream.",zh:"我喜歡冰淇淋。"},{en:"Can I go out to play?",zh:"我可以出去玩嗎？"}], letters:["i"] },
+      { id:"L6_PR_002", english:"you", chinese:"你／你們", emoji:"👉", category:"pronoun",
+        sentences:[{en:"Thank you very much.",zh:"非常謝謝你。"},{en:"Are you ready?",zh:"你準備好了嗎？"}], letters:["y","o","u"] },
+      { id:"L6_PR_003", english:"he", chinese:"他", emoji:"👦", category:"pronoun",
+        sentences:[{en:"He is my best friend.",zh:"他是我最好的朋友。"},{en:"Where does he live?",zh:"他住在哪裡？"}], letters:["h","e"] },
+      { id:"L6_PR_004", english:"she", chinese:"她", emoji:"👧", category:"pronoun",
+        sentences:[{en:"She can sing very well.",zh:"她唱歌很好聽。"},{en:"Is she your sister?",zh:"她是你的姊姊嗎？"}], letters:["s","h","e"] },
+      { id:"L6_PR_005", english:"we", chinese:"我們", emoji:"👫", category:"pronoun",
+        sentences:[{en:"We are classmates.",zh:"我們是同學。"},{en:"Can we play outside?",zh:"我們可以在外面玩嗎？"}], letters:["w","e"] },
+      { id:"L6_PR_006", english:"they", chinese:"他們", emoji:"👨‍👩‍👧‍👦", category:"pronoun",
+        sentences:[{en:"They are playing soccer.",zh:"他們在踢足球。"},{en:"Where are they going?",zh:"他們要去哪裡？"}], letters:["t","h","e","y"] },
+      { id:"L6_PR_007", english:"it", chinese:"它／牠", emoji:"👆", category:"pronoun",
+        sentences:[{en:"I have a cat. It is black.",zh:"我有一隻貓，牠是黑色的。"},{en:"Look at the bird! Look at it!",zh:"看那隻鳥！看牠！"}], letters:["i","t"] },
+      { id:"L6_PR_008", english:"someone", chinese:"某人", emoji:"👤", category:"pronoun",
+        sentences:[{en:"Someone is at the door.",zh:"有人在門口。"},{en:"I need someone to help me.",zh:"我需要有人幫我。"}], letters:["s","o","m","e","o","n","e"] },
+      { id:"L6_PR_009", english:"somebody", chinese:"某人", emoji:"🕵️", category:"pronoun",
+        sentences:[{en:"Somebody took my pencil.",zh:"有人拿走了我的鉛筆。"},{en:"Can somebody open the window?",zh:"有人可以打開窗戶嗎？"}], letters:["s","o","m","e","b","o","d","y"] },
+      { id:"L6_PR_010", english:"anyone", chinese:"任何人", emoji:"🧑‍🤝‍🧑", category:"pronoun",
+        sentences:[{en:"Is anyone home?",zh:"有人在家嗎？"},{en:"Don't tell anyone.",zh:"不要告訴任何人。"}], letters:["a","n","y","o","n","e"] },
+      { id:"L6_PR_011", english:"everyone", chinese:"每個人", emoji:"👨‍👩‍👧", category:"pronoun",
+        sentences:[{en:"Everyone likes my mom's cake.",zh:"每個人都喜歡我媽媽做的蛋糕。"},{en:"Good morning, everyone!",zh:"大家早安！"}], letters:["e","v","e","r","y","o","n","e"] },
+      { id:"L6_PR_012", english:"nobody", chinese:"沒有人", emoji:"🙅", category:"pronoun",
+        sentences:[{en:"Nobody is in the room.",zh:"房間裡沒有人。"},{en:"Nobody knows the answer.",zh:"沒有人知道答案。"}], letters:["n","o","b","o","d","y"] }
+    ]
+  },
+  scene_L6_things: {
+    id:"L6_TG", name:"指東西的字", nameEn:"Thing Words", emoji:"👇",
+    words: [
+      { id:"L6_TG_001", english:"something", chinese:"某事／某物", emoji:"🎁", category:"pronoun",
+        sentences:[{en:"I have something for you.",zh:"我有東西要給你。"},{en:"Let's eat something.",zh:"我們吃點東西吧。"}], letters:["s","o","m","e","t","h","i","n","g"] },
+      { id:"L6_TG_002", english:"anything", chinese:"任何事物", emoji:"🎲", category:"pronoun",
+        sentences:[{en:"Do you need anything?",zh:"你需要什麼嗎？"},{en:"I can't see anything.",zh:"我什麼都看不到。"}], letters:["a","n","y","t","h","i","n","g"] },
+      { id:"L6_TG_003", english:"everything", chinese:"每件事物", emoji:"🌐", category:"pronoun",
+        sentences:[{en:"Everything is ready.",zh:"一切都準備好了。"},{en:"Thank you for everything.",zh:"謝謝你做的一切。"}], letters:["e","v","e","r","y","t","h","i","n","g"] },
+      { id:"L6_TG_004", english:"nothing", chinese:"沒有東西", emoji:"🫙", category:"pronoun",
+        sentences:[{en:"There is nothing in the box.",zh:"箱子裡什麼都沒有。"},{en:"Nothing is wrong.",zh:"沒有出什麼問題。"}], letters:["n","o","t","h","i","n","g"] },
+      { id:"L6_TG_005", english:"this", chinese:"這個", emoji:"👇", category:"pronoun",
+        sentences:[{en:"This is my house.",zh:"這是我家。"},{en:"I like this book.",zh:"我喜歡這本書。"}], letters:["t","h","i","s"] },
+      { id:"L6_TG_006", english:"that", chinese:"那個", emoji:"🗼", category:"pronoun",
+        sentences:[{en:"That is my school.",zh:"那是我的學校。"},{en:"Who is that boy?",zh:"那個男孩是誰？"}], letters:["t","h","a","t"] },
+      { id:"L6_TG_007", english:"these", chinese:"這些", emoji:"🫴", category:"pronoun",
+        sentences:[{en:"These are my toys.",zh:"這些是我的玩具。"},{en:"Are these your shoes?",zh:"這些是你的鞋子嗎？"}], letters:["t","h","e","s","e"] },
+      { id:"L6_TG_008", english:"those", chinese:"那些", emoji:"👐", category:"pronoun",
+        sentences:[{en:"Those birds are very loud.",zh:"那些鳥很吵。"},{en:"Are those your friends?",zh:"那些是你的朋友嗎？"}], letters:["t","h","o","s","e"] },
+      { id:"L6_TG_009", english:"other", chinese:"其他的", emoji:"↔️", category:"pronoun",
+        sentences:[{en:"Where is the other sock?",zh:"另一隻襪子在哪裡？"},{en:"Help other people.",zh:"幫助別人。"}], letters:["o","t","h","e","r"] },
+      { id:"L6_TG_010", english:"another", chinese:"另一個", emoji:"🍪", category:"pronoun",
+        sentences:[{en:"Can I have another cookie?",zh:"我可以再吃一片餅乾嗎？"},{en:"Let's try another way.",zh:"我們試試另一個方法。"}], letters:["a","n","o","t","h","e","r"] },
+      { id:"L6_TG_011", english:"own", chinese:"自己的", emoji:"🫵", category:"pronoun",
+        sentences:[{en:"I have my own room.",zh:"我有自己的房間。"},{en:"Do it on your own.",zh:"你自己做。"}], letters:["o","w","n"] },
+      { id:"L6_TG_012", english:"else", chinese:"其他", emoji:"🔄", category:"pronoun",
+        sentences:[{en:"What else do you want?",zh:"你還想要什麼？"},{en:"Someone else took it.",zh:"是別人拿走的。"}], letters:["e","l","s","e"] }
+    ]
+  },
+  scene_L6_questions: {
+    id:"L6_QW", name:"疑問詞", nameEn:"Question Words", emoji:"❓",
+    words: [
+      { id:"L6_QW_001", english:"who", chinese:"誰", emoji:"🧐", category:"question",
+        sentences:[{en:"Who is your teacher?",zh:"你的老師是誰？"},{en:"Who wants some cake?",zh:"誰想吃蛋糕？"}], letters:["w","h","o"] },
+      { id:"L6_QW_002", english:"whose", chinese:"誰的", emoji:"🔑", category:"question",
+        sentences:[{en:"Whose bag is this?",zh:"這是誰的包包？"},{en:"Whose turn is it?",zh:"輪到誰了？"}], letters:["w","h","o","s","e"] },
+      { id:"L6_QW_003", english:"what", chinese:"什麼", emoji:"❓", category:"question",
+        sentences:[{en:"What is your name?",zh:"你叫什麼名字？"},{en:"What do you want to eat?",zh:"你想吃什麼？"}], letters:["w","h","a","t"] },
+      { id:"L6_QW_004", english:"where", chinese:"哪裡", emoji:"📍", category:"question",
+        sentences:[{en:"Where is my book?",zh:"我的書在哪裡？"},{en:"Where do you live?",zh:"你住在哪裡？"}], letters:["w","h","e","r","e"] },
+      { id:"L6_QW_005", english:"when", chinese:"什麼時候", emoji:"📆", category:"question",
+        sentences:[{en:"When is your birthday?",zh:"你的生日是什麼時候？"},{en:"When do we eat lunch?",zh:"我們什麼時候吃午餐？"}], letters:["w","h","e","n"] },
+      { id:"L6_QW_006", english:"why", chinese:"為什麼", emoji:"🤷", category:"question",
+        sentences:[{en:"Why are you sad?",zh:"你為什麼難過？"},{en:"Why is the sky blue?",zh:"天空為什麼是藍色的？"}], letters:["w","h","y"] },
+      { id:"L6_QW_007", english:"how", chinese:"如何／怎麼", emoji:"🛠️", category:"question",
+        sentences:[{en:"How are you today?",zh:"你今天好嗎？"},{en:"How do you make a kite?",zh:"風箏要怎麼做？"}], letters:["h","o","w"] },
+      { id:"L6_QW_008", english:"which", chinese:"哪一個", emoji:"☝️", category:"question",
+        sentences:[{en:"Which color do you like?",zh:"你喜歡哪個顏色？"},{en:"Which one is yours?",zh:"哪一個是你的？"}], letters:["w","h","i","c","h"] }
+    ]
+  },
+  scene_L6_amount: {
+    id:"L6_QT", name:"數量的字", nameEn:"How Much & How Many", emoji:"🧮",
+    words: [
+      { id:"L6_QT_001", english:"all", chinese:"全部", emoji:"💯", category:"amount",
+        sentences:[{en:"All the kids are here.",zh:"所有的小朋友都到了。"},{en:"I ate all my vegetables.",zh:"我把青菜全部吃光了。"}], letters:["a","l","l"] },
+      { id:"L6_QT_002", english:"both", chinese:"兩者都", emoji:"✌️", category:"amount",
+        sentences:[{en:"Both my parents are teachers.",zh:"我爸媽兩個都是老師。"},{en:"I like both cats and dogs.",zh:"我貓和狗都喜歡。"}], letters:["b","o","t","h"] },
+      { id:"L6_QT_003", english:"each", chinese:"每一個", emoji:"🧑‍🎓", category:"amount",
+        sentences:[{en:"Each student gets a book.",zh:"每個學生拿一本書。"},{en:"The apples are ten dollars each.",zh:"蘋果一顆十元。"}], letters:["e","a","c","h"] },
+      { id:"L6_QT_004", english:"every", chinese:"每一", emoji:"🔁", category:"amount",
+        sentences:[{en:"I read every day.",zh:"我每天閱讀。"},{en:"Every child gets a gift.",zh:"每個孩子都拿到禮物。"}], letters:["e","v","e","r","y"] },
+      { id:"L6_QT_005", english:"any", chinese:"任何", emoji:"❔", category:"amount",
+        sentences:[{en:"Do you have any pets?",zh:"你有養寵物嗎？"},{en:"I don't have any money.",zh:"我一毛錢都沒有。"}], letters:["a","n","y"] },
+      { id:"L6_QT_006", english:"many", chinese:"許多（可數）", emoji:"🔢", category:"amount",
+        sentences:[{en:"I have many friends.",zh:"我有很多朋友。"},{en:"How many books do you have?",zh:"你有幾本書？"}], letters:["m","a","n","y"] },
+      { id:"L6_QT_007", english:"much", chinese:"許多（不可數）", emoji:"🌊", category:"amount",
+        sentences:[{en:"How much is this toy?",zh:"這個玩具多少錢？"},{en:"Don't eat too much candy.",zh:"不要吃太多糖果。"}], letters:["m","u","c","h"] },
+      { id:"L6_QT_008", english:"most", chinese:"大部分／最", emoji:"🏔️", category:"amount",
+        sentences:[{en:"Most kids like ice cream.",zh:"大部分的小孩喜歡冰淇淋。"},{en:"She has the most stickers.",zh:"她的貼紙最多。"}], letters:["m","o","s","t"] },
+      { id:"L6_QT_009", english:"few", chinese:"很少（幾乎沒有）", emoji:"🍂", category:"amount",
+        sentences:[{en:"Few people come on rainy days.",zh:"下雨天很少人來。"},{en:"There are few apples left.",zh:"只剩下很少蘋果了。"}], letters:["f","e","w"] },
+      { id:"L6_QT_010", english:"a few", chinese:"一些（可數）", emoji:"🍬", category:"amount",
+        sentences:[{en:"I have a few cookies.",zh:"我有幾片餅乾。"},{en:"Wait a few minutes, please.",zh:"請等幾分鐘。"}], letters:["a","f","e","w"] },
+      { id:"L6_QT_011", english:"a little", chinese:"一點點（不可數）", emoji:"🥄", category:"amount",
+        sentences:[{en:"Add a little sugar.",zh:"加一點點糖。"},{en:"I can speak a little English.",zh:"我會說一點點英文。"}], letters:["a","l","i","t","t","l","e"] },
+      { id:"L6_QT_012", english:"a lot", chinese:"很多", emoji:"📚", category:"amount",
+        sentences:[{en:"Thanks a lot!",zh:"非常感謝！"},{en:"I read a lot of books.",zh:"我讀了很多書。"}], letters:["a","l","o","t"] },
+      { id:"L6_QT_013", english:"enough", chinese:"足夠的", emoji:"🍽️", category:"amount",
+        sentences:[{en:"I have enough money.",zh:"我的錢夠了。"},{en:"Is there enough cake for everyone?",zh:"蛋糕夠大家吃嗎？"}], letters:["e","n","o","u","g","h"] },
+      { id:"L6_QT_014", english:"several", chinese:"幾個", emoji:"🎈", category:"amount",
+        sentences:[{en:"I have several balloons.",zh:"我有好幾顆氣球。"},{en:"We wait for several minutes.",zh:"我們等了好幾分鐘。"}], letters:["s","e","v","e","r","a","l"] },
+      { id:"L6_QT_015", english:"half", chinese:"一半", emoji:"🌓", category:"amount",
+        sentences:[{en:"Cut the apple in half.",zh:"把蘋果切成一半。"},{en:"I ate half of the pizza.",zh:"我吃了一半的披薩。"}], letters:["h","a","l","f"] },
+      { id:"L6_QT_016", english:"less", chinese:"較少", emoji:"➖", category:"amount",
+        sentences:[{en:"Eat less candy.",zh:"少吃點糖果。"},{en:"I have less homework today.",zh:"我今天的功課比較少。"}], letters:["l","e","s","s"] },
+      { id:"L6_QT_017", english:"least", chinese:"最少", emoji:"🔽", category:"amount",
+        sentences:[{en:"He has the least toys.",zh:"他的玩具最少。"},{en:"At least try one bite.",zh:"至少吃一口看看。"}], letters:["l","e","a","s","t"] },
+      { id:"L6_QT_018", english:"no", chinese:"沒有／不", emoji:"🚫", category:"amount",
+        sentences:[{en:"No running in the hallway!",zh:"走廊上不准奔跑！"},{en:"There is no milk at home.",zh:"家裡沒有牛奶了。"}], letters:["n","o"] }
+    ]
+  },
+  scene_L6_joining: {
+    id:"L6_CJ", name:"連接的字", nameEn:"Joining Words", emoji:"🔗",
+    words: [
+      { id:"L6_CJ_001", english:"and", chinese:"和", emoji:"➕", category:"joining",
+        sentences:[{en:"I like cats and dogs.",zh:"我喜歡貓和狗。"},{en:"Mom and Dad are home.",zh:"爸爸和媽媽在家。"}], letters:["a","n","d"] },
+      { id:"L6_CJ_002", english:"but", chinese:"但是", emoji:"↩️", category:"joining",
+        sentences:[{en:"I am tired, but happy.",zh:"我很累，但是很開心。"},{en:"It is small, but strong.",zh:"它很小，但是很強壯。"}], letters:["b","u","t"] },
+      { id:"L6_CJ_003", english:"or", chinese:"或者", emoji:"🔀", category:"joining",
+        sentences:[{en:"Do you want tea or milk?",zh:"你要茶還是牛奶？"},{en:"Is it a cat or a dog?",zh:"那是貓還是狗？"}], letters:["o","r"] },
+      { id:"L6_CJ_004", english:"because", chinese:"因為", emoji:"💡", category:"joining",
+        sentences:[{en:"I am happy because it is Friday.",zh:"我很開心，因為今天是星期五。"},{en:"I stay home because I am sick.",zh:"我待在家，因為我生病了。"}], letters:["b","e","c","a","u","s","e"] },
+      { id:"L6_CJ_005", english:"if", chinese:"如果", emoji:"🤔", category:"joining",
+        sentences:[{en:"If it rains, we stay home.",zh:"如果下雨，我們就待在家。"},{en:"You can come if you want.",zh:"如果你想要，你可以來。"}], letters:["i","f"] },
+      { id:"L6_CJ_006", english:"though", chinese:"雖然", emoji:"🌦️", category:"joining",
+        sentences:[{en:"Though it was cold, we went out.",zh:"雖然很冷，我們還是出門了。"},{en:"I like it, though it is old.",zh:"雖然它很舊，我還是喜歡。"}], letters:["t","h","o","u","g","h"] },
+      { id:"L6_CJ_007", english:"however", chinese:"然而", emoji:"⚖️", category:"joining",
+        sentences:[{en:"I want to go. However, I am sick.",zh:"我想去，然而我生病了。"},{en:"It is sunny. However, it is cold.",zh:"天氣晴朗，然而很冷。"}], letters:["h","o","w","e","v","e","r"] },
+      { id:"L6_CJ_008", english:"since", chinese:"自從", emoji:"📅", category:"joining",
+        sentences:[{en:"I have lived here since 2020.",zh:"我從 2020 年就住在這裡。"},{en:"We are friends since first grade.",zh:"我們從一年級就是朋友。"}], letters:["s","i","n","c","e"] },
+      { id:"L6_CJ_009", english:"as", chinese:"作為／像", emoji:"🎭", category:"joining",
+        sentences:[{en:"She works as a nurse.",zh:"她的工作是護士。"},{en:"He is as tall as his dad.",zh:"他跟他爸爸一樣高。"}], letters:["a","s"] },
+      { id:"L6_CJ_010", english:"so", chinese:"所以", emoji:"⏩", category:"joining",
+        sentences:[{en:"It is late, so let's go home.",zh:"很晚了，所以我們回家吧。"},{en:"I was hungry, so I ate.",zh:"我肚子餓，所以吃了東西。"}], letters:["s","o"] },
+      { id:"L6_CJ_011", english:"until", chinese:"直到", emoji:"⏳", category:"joining",
+        sentences:[{en:"Wait here until I come back.",zh:"在這裡等到我回來。"},{en:"I play until dinner time.",zh:"我玩到晚餐時間。"}], letters:["u","n","t","i","l"] },
+      { id:"L6_CJ_012", english:"except", chinese:"除了", emoji:"🚷", category:"joining",
+        sentences:[{en:"Everyone came except Tom.",zh:"除了湯姆，大家都來了。"},{en:"I eat all fruit except lemons.",zh:"除了檸檬，我什麼水果都吃。"}], letters:["e","x","c","e","p","t"] }
+    ]
+  },
+  scene_L6_places: {
+    id:"L6_PP", name:"方向與位置的字", nameEn:"Where & Which Way", emoji:"🧭",
+    words: [
+      { id:"L6_PP_001", english:"about", chinese:"關於", emoji:"📄", category:"where",
+        sentences:[{en:"This book is about dogs.",zh:"這本書是關於狗的。"},{en:"What are you talking about?",zh:"你們在聊什麼？"}], letters:["a","b","o","u","t"] },
+      { id:"L6_PP_002", english:"across", chinese:"穿過／在對面", emoji:"🚸", category:"where",
+        sentences:[{en:"Walk across the street.",zh:"走過馬路。"},{en:"The park is across from my house.",zh:"公園在我家對面。"}], letters:["a","c","r","o","s","s"] },
+      { id:"L6_PP_003", english:"after", chinese:"在……之後", emoji:"⏭️", category:"where",
+        sentences:[{en:"I play after school.",zh:"我放學後玩。"},{en:"Brush your teeth after you eat.",zh:"吃完東西後要刷牙。"}], letters:["a","f","t","e","r"] },
+      { id:"L6_PP_004", english:"ahead", chinese:"在前面", emoji:"⏫", category:"where",
+        sentences:[{en:"Go straight ahead.",zh:"一直往前走。"},{en:"The school is just ahead.",zh:"學校就在前面。"}], letters:["a","h","e","a","d"] },
+      { id:"L6_PP_005", english:"along", chinese:"沿著", emoji:"🛤️", category:"where",
+        sentences:[{en:"We walk along the river.",zh:"我們沿著河邊走。"},{en:"Trees grow along the road.",zh:"路邊種著樹。"}], letters:["a","l","o","n","g"] },
+      { id:"L6_PP_006", english:"away", chinese:"離開／遠離", emoji:"💨", category:"where",
+        sentences:[{en:"The bird flies away.",zh:"鳥飛走了。"},{en:"Go away, bugs!",zh:"小蟲走開！"}], letters:["a","w","a","y"] },
+      { id:"L6_PP_007", english:"back", chinese:"回來／後面", emoji:"🔙", category:"where",
+        sentences:[{en:"Come back soon!",zh:"早點回來！"},{en:"I sit in the back.",zh:"我坐在後面。"}], letters:["b","a","c","k"] },
+      { id:"L6_PP_008", english:"by", chinese:"在旁邊／搭乘", emoji:"🚌", category:"where",
+        sentences:[{en:"I go to school by bus.",zh:"我搭公車上學。"},{en:"Sit by me, please.",zh:"請坐在我旁邊。"}], letters:["b","y"] },
+      { id:"L6_PP_009", english:"for", chinese:"為了／給", emoji:"💝", category:"where",
+        sentences:[{en:"This gift is for you.",zh:"這個禮物是給你的。"},{en:"We wait for the bus.",zh:"我們在等公車。"}], letters:["f","o","r"] },
+      { id:"L6_PP_010", english:"from", chinese:"從", emoji:"📤", category:"where",
+        sentences:[{en:"I am from Taiwan.",zh:"我來自台灣。"},{en:"I walk home from school.",zh:"我從學校走路回家。"}], letters:["f","r","o","m"] },
+      { id:"L6_PP_011", english:"in", chinese:"在……裡面", emoji:"📥", category:"where",
+        sentences:[{en:"The cat is in the box.",zh:"貓在箱子裡。"},{en:"I was born in May.",zh:"我在五月出生。"}], letters:["i","n"] },
+      { id:"L6_PP_012", english:"into", chinese:"進入", emoji:"⤵️", category:"where",
+        sentences:[{en:"Jump into the pool!",zh:"跳進游泳池！"},{en:"Put the toys into the box.",zh:"把玩具放進箱子。"}], letters:["i","n","t","o"] },
+      { id:"L6_PP_013", english:"of", chinese:"……的", emoji:"🧩", category:"where",
+        sentences:[{en:"I want a cup of tea.",zh:"我想要一杯茶。"},{en:"She is a friend of mine.",zh:"她是我的一個朋友。"}], letters:["o","f"] },
+      { id:"L6_PP_014", english:"off", chinese:"離開／關掉", emoji:"📴", category:"where",
+        sentences:[{en:"Turn off the light.",zh:"把燈關掉。"},{en:"Take off your shoes.",zh:"把鞋子脫掉。"}], letters:["o","f","f"] },
+      { id:"L6_PP_015", english:"on", chinese:"在……上面", emoji:"🔛", category:"where",
+        sentences:[{en:"The book is on the desk.",zh:"書在桌上。"},{en:"Turn on the TV.",zh:"打開電視。"}], letters:["o","n"] },
+      { id:"L6_PP_016", english:"out", chinese:"出去／向外", emoji:"🚪", category:"where",
+        sentences:[{en:"Let's go out and play.",zh:"我們出去玩吧。"},{en:"Take out your pencil.",zh:"把你的鉛筆拿出來。"}], letters:["o","u","t"] },
+      { id:"L6_PP_017", english:"over", chinese:"越過／結束", emoji:"🌉", category:"where",
+        sentences:[{en:"The cat jumps over the wall.",zh:"貓跳過牆。"},{en:"The game is over.",zh:"比賽結束了。"}], letters:["o","v","e","r"] },
+      { id:"L6_PP_018", english:"to", chinese:"到／向", emoji:"➡️", category:"where",
+        sentences:[{en:"I go to school every day.",zh:"我每天去上學。"},{en:"Say hello to Grandma.",zh:"跟奶奶打招呼。"}], letters:["t","o"] },
+      { id:"L6_PP_019", english:"with", chinese:"和／用", emoji:"🤝", category:"where",
+        sentences:[{en:"I play with my sister.",zh:"我跟妹妹一起玩。"},{en:"Eat with a fork.",zh:"用叉子吃。"}], letters:["w","i","t","h"] },
+      { id:"L6_PP_020", english:"together", chinese:"一起", emoji:"🫂", category:"where",
+        sentences:[{en:"Let's sing together.",zh:"我們一起唱歌吧。"},{en:"We walk home together.",zh:"我們一起走路回家。"}], letters:["t","o","g","e","t","h","e","r"] }
+    ]
+  },
+  scene_L6_adverbs: {
+    id:"L6_AD", name:"加強語氣的字", nameEn:"Helper Words", emoji:"✨",
+    words: [
+      { id:"L6_AD_001", english:"also", chinese:"也", emoji:"👯", category:"helper",
+        sentences:[{en:"I also like pizza.",zh:"我也喜歡披薩。"},{en:"She is also a good singer.",zh:"她也是一個很棒的歌手。"}], letters:["a","l","s","o"] },
+      { id:"L6_AD_002", english:"almost", chinese:"幾乎", emoji:"🔜", category:"helper",
+        sentences:[{en:"It is almost time for bed.",zh:"差不多該睡覺了。"},{en:"I almost fell down.",zh:"我差點跌倒。"}], letters:["a","l","m","o","s","t"] },
+      { id:"L6_AD_003", english:"even", chinese:"甚至", emoji:"😲", category:"helper",
+        sentences:[{en:"He can even swim at age three.",zh:"他三歲就會游泳了。"},{en:"Even Dad likes this cartoon.",zh:"連爸爸都喜歡這部卡通。"}], letters:["e","v","e","n"] },
+      { id:"L6_AD_004", english:"just", chinese:"只是／剛剛", emoji:"🤏", category:"helper",
+        sentences:[{en:"I just got home.",zh:"我剛到家。"},{en:"It is just a game.",zh:"這只是個遊戲。"}], letters:["j","u","s","t"] },
+      { id:"L6_AD_005", english:"only", chinese:"只有", emoji:"1️⃣", category:"helper",
+        sentences:[{en:"I have only one brother.",zh:"我只有一個哥哥。"},{en:"Only kids can play here.",zh:"只有小孩可以在這裡玩。"}], letters:["o","n","l","y"] },
+      { id:"L6_AD_006", english:"quite", chinese:"相當", emoji:"👌", category:"helper",
+        sentences:[{en:"The test is quite easy.",zh:"這次考試相當簡單。"},{en:"It is quite cold today.",zh:"今天相當冷。"}], letters:["q","u","i","t","e"] },
+      { id:"L6_AD_007", english:"really", chinese:"真的", emoji:"‼️", category:"helper",
+        sentences:[{en:"I really like you.",zh:"我真的很喜歡你。"},{en:"Is it really true?",zh:"那真的是真的嗎？"}], letters:["r","e","a","l","l","y"] },
+      { id:"L6_AD_008", english:"very", chinese:"非常", emoji:"🔥", category:"helper",
+        sentences:[{en:"The cake is very sweet.",zh:"蛋糕非常甜。"},{en:"Thank you very much.",zh:"非常感謝你。"}], letters:["v","e","r","y"] },
+      { id:"L6_AD_009", english:"perhaps", chinese:"也許", emoji:"🌥️", category:"helper",
+        sentences:[{en:"Perhaps it will rain.",zh:"也許會下雨。"},{en:"Perhaps he is at home.",zh:"也許他在家。"}], letters:["p","e","r","h","a","p","s"] },
+      { id:"L6_AD_010", english:"here", chinese:"這裡", emoji:"🏠", category:"helper",
+        sentences:[{en:"Come here, please.",zh:"請過來這裡。"},{en:"I live here.",zh:"我住在這裡。"}], letters:["h","e","r","e"] },
+      { id:"L6_AD_011", english:"there", chinese:"那裡", emoji:"🗺️", category:"helper",
+        sentences:[{en:"Put the box over there.",zh:"把箱子放在那裡。"},{en:"There is a cat on the roof.",zh:"屋頂上有一隻貓。"}], letters:["t","h","e","r","e"] },
+      { id:"L6_AD_012", english:"far", chinese:"遠的", emoji:"🔭", category:"helper",
+        sentences:[{en:"My school is not far.",zh:"我的學校不遠。"},{en:"How far is the park?",zh:"公園有多遠？"}], letters:["f","a","r"] },
+      { id:"L6_AD_013", english:"well", chinese:"很好地", emoji:"👍", category:"helper",
+        sentences:[{en:"She sings very well.",zh:"她唱得非常好。"},{en:"Well done!",zh:"做得好！"}], letters:["w","e","l","l"] },
+      { id:"L6_AD_014", english:"not", chinese:"不", emoji:"⛔", category:"helper",
+        sentences:[{en:"I am not tired.",zh:"我不累。"},{en:"This is not my bag.",zh:"這不是我的包包。"}], letters:["n","o","t"] },
+      { id:"L6_AD_015", english:"yes", chinese:"是／對", emoji:"🙆", category:"helper",
+        sentences:[{en:"Yes, I can.",zh:"是的，我可以。"},{en:"Say yes or no.",zh:"回答是或不是。"}], letters:["y","e","s"] }
+    ]
+  },
+  scene_L6_greetings: {
+    id:"L6_GR", name:"打招呼與方位", nameEn:"Hello & Directions", emoji:"👋",
+    words: [
+      { id:"L6_GR_001", english:"hello", chinese:"哈囉", emoji:"👋", category:"greeting",
+        sentences:[{en:"Hello, my name is Amy.",zh:"哈囉，我叫艾咪。"},{en:"Say hello to everyone.",zh:"跟大家打招呼。"}], letters:["h","e","l","l","o"] },
+      { id:"L6_GR_002", english:"hi", chinese:"嗨", emoji:"🙌", category:"greeting",
+        sentences:[{en:"Hi, how are you?",zh:"嗨，你好嗎？"},{en:"Hi, Grandma!",zh:"嗨，奶奶！"}], letters:["h","i"] },
+      { id:"L6_GR_003", english:"hey", chinese:"嘿", emoji:"📢", category:"greeting",
+        sentences:[{en:"Hey, wait for me!",zh:"嘿，等等我！"},{en:"Hey, look at that!",zh:"嘿，你看那個！"}], letters:["h","e","y"] },
+      { id:"L6_GR_004", english:"goodbye", chinese:"再見", emoji:"🫡", category:"greeting",
+        sentences:[{en:"Goodbye, see you tomorrow!",zh:"再見，明天見！"},{en:"Wave goodbye to your friends.",zh:"跟朋友揮手說再見。"}], letters:["g","o","o","d","b","y","e"] },
+      { id:"L6_GR_005", english:"OK", chinese:"好的", emoji:"🆗", category:"greeting",
+        sentences:[{en:"OK, let's go!",zh:"好，我們走吧！"},{en:"Are you OK?",zh:"你還好嗎？"}], letters:["o","k"] },
+      { id:"L6_GR_006", english:"excuse", chinese:"原諒（打擾一下）", emoji:"🙇", category:"greeting",
+        sentences:[{en:"Excuse me, where is the restroom?",zh:"不好意思，請問洗手間在哪裡？"},{en:"Excuse me, can I sit here?",zh:"不好意思，我可以坐這裡嗎？"}], letters:["e","x","c","u","s","e"] },
+      { id:"L6_GR_007", english:"north", chinese:"北方", emoji:"⬆️", category:"greeting",
+        sentences:[{en:"Taipei is in the north.",zh:"台北在北部。"},{en:"The bird flies north.",zh:"鳥往北飛。"}], letters:["n","o","r","t","h"] },
+      { id:"L6_GR_008", english:"south", chinese:"南方", emoji:"🧭", category:"greeting",
+        sentences:[{en:"Kaohsiung is in the south.",zh:"高雄在南部。"},{en:"It is warm in the south.",zh:"南部很溫暖。"}], letters:["s","o","u","t","h"] },
+      { id:"L6_GR_009", english:"east", chinese:"東方", emoji:"🌅", category:"greeting",
+        sentences:[{en:"The sun comes up in the east.",zh:"太陽從東方升起。"},{en:"Hualien is in the east.",zh:"花蓮在東部。"}], letters:["e","a","s","t"] },
+      { id:"L6_GR_010", english:"west", chinese:"西方", emoji:"⬅️", category:"greeting",
+        sentences:[{en:"The sun goes down in the west.",zh:"太陽從西方落下。"},{en:"We drive west to the sea.",zh:"我們往西開到海邊。"}], letters:["w","e","s","t"] },
+      { id:"L6_GR_011", english:"left", chinese:"左邊", emoji:"👈", category:"greeting",
+        sentences:[{en:"Turn left at the corner.",zh:"在轉角左轉。"},{en:"I write with my left hand.",zh:"我用左手寫字。"}], letters:["l","e","f","t"] },
+      { id:"L6_GR_012", english:"front", chinese:"前面", emoji:"🔝", category:"greeting",
+        sentences:[{en:"Stand in front of the class.",zh:"站到全班前面。"},{en:"The car is in front of the house.",zh:"車子在房子前面。"}], letters:["f","r","o","n","t"] },
+      { id:"L6_GR_013", english:"bottom", chinese:"底部", emoji:"⬇️", category:"greeting",
+        sentences:[{en:"The fish is at the bottom.",zh:"魚在底部。"},{en:"Write your name at the bottom.",zh:"把名字寫在最下面。"}], letters:["b","o","t","t","o","m"] }
+    ]
+  },
+  scene_L6_helpers: {
+    id:"L6_MV", name:"基本動詞與助動詞", nameEn:"Basic Verbs", emoji:"🧱",
+    words: [
+      { id:"L6_MV_001", english:"be", chinese:"是／成為", emoji:"🫥", category:"basic",
+        sentences:[{en:"I want to be a teacher.",zh:"我想當老師。"},{en:"Please be quiet.",zh:"請安靜。"}], letters:["b","e"] },
+      { id:"L6_MV_002", english:"do", chinese:"做", emoji:"✍️", category:"basic",
+        sentences:[{en:"I do my homework after dinner.",zh:"我晚餐後寫功課。"},{en:"What do you like?",zh:"你喜歡什麼？"}], letters:["d","o"] },
+      { id:"L6_MV_003", english:"get", chinese:"得到／拿", emoji:"🤲", category:"basic",
+        sentences:[{en:"I get a gift from Dad.",zh:"我收到爸爸的禮物。"},{en:"Please get me some water.",zh:"請幫我拿一些水。"}], letters:["g","e","t"] },
+      { id:"L6_MV_004", english:"go", chinese:"去", emoji:"🏃", category:"basic",
+        sentences:[{en:"Let's go to the zoo.",zh:"我們去動物園吧。"},{en:"I go to bed at nine.",zh:"我九點去睡覺。"}], letters:["g","o"] },
+      { id:"L6_MV_005", english:"can", chinese:"能夠／會", emoji:"💪", category:"basic",
+        sentences:[{en:"I can ride a bike.",zh:"我會騎腳踏車。"},{en:"Can you help me?",zh:"你可以幫我嗎？"}], letters:["c","a","n"] },
+      { id:"L6_MV_006", english:"must", chinese:"必須", emoji:"❗", category:"basic",
+        sentences:[{en:"You must wear a helmet.",zh:"你必須戴安全帽。"},{en:"We must be home by six.",zh:"我們六點前必須到家。"}], letters:["m","u","s","t"] },
+      { id:"L6_MV_007", english:"shall", chinese:"（提議）……好嗎", emoji:"💃", category:"basic",
+        sentences:[{en:"Shall we dance?",zh:"我們來跳舞好嗎？"},{en:"Shall I open the window?",zh:"要我打開窗戶嗎？"}], letters:["s","h","a","l","l"] },
+      { id:"L6_MV_008", english:"will", chinese:"將會", emoji:"🔮", category:"basic",
+        sentences:[{en:"I will call you later.",zh:"我晚點會打給你。"},{en:"It will be sunny tomorrow.",zh:"明天會是晴天。"}], letters:["w","i","l","l"] }
+    ]
   }
 };
 
@@ -2510,6 +3124,26 @@ const LEVEL_WORD_IDS = {
     ...SCENES.scene_L4_verbs.words.map(w => w.id),
     ...SCENES.scene_L4_adj.words.map(w => w.id),
   ], // 146 words total — Level 4
+  5: [
+    ...SCENES.scene_L5_time.words.map(w => w.id),
+    ...SCENES.scene_L5_ideas.words.map(w => w.id),
+    ...SCENES.scene_L5_people.words.map(w => w.id),
+    ...SCENES.scene_L5_things.words.map(w => w.id),
+    ...SCENES.scene_L5_measure.words.map(w => w.id),
+    ...SCENES.scene_L5_verbs.words.map(w => w.id),
+    ...SCENES.scene_L5_adj.words.map(w => w.id),
+  ], // 146 words total — Level 5
+  6: [
+    ...SCENES.scene_L6_pronouns.words.map(w => w.id),
+    ...SCENES.scene_L6_things.words.map(w => w.id),
+    ...SCENES.scene_L6_questions.words.map(w => w.id),
+    ...SCENES.scene_L6_amount.words.map(w => w.id),
+    ...SCENES.scene_L6_joining.words.map(w => w.id),
+    ...SCENES.scene_L6_places.words.map(w => w.id),
+    ...SCENES.scene_L6_adverbs.words.map(w => w.id),
+    ...SCENES.scene_L6_greetings.words.map(w => w.id),
+    ...SCENES.scene_L6_helpers.words.map(w => w.id),
+  ], // 118 words total — Level 6
 };
 
 // ── 測驗錯誤選項的抽法（全遊戲共用，所有題型都走這裡）──────────
@@ -2520,6 +3154,24 @@ function _wordLevel(word) {
   const m = /^L(\d+)_/.exec(word.id || '');
   return m ? Number(m[1]) : (gameState.player.level || 1); // 自訂單字算玩家目前這一關
 }
+// ── 填空題：把例句裡的單字挖成 ___（挑戰格、複習迷宮共用）──────────
+// 4 個字母以上：原本的規則，單字開頭的都挖（play → playing、plays）
+// 2～3 個字母：只挖「單字＋常見字尾」，避免 in 把 into、inside 也挖掉（run → running、go → goes、be → been）
+// 1 個字母（I）：只挖完全一樣、大小寫也一樣的，避免 I 把 is、it 挖掉
+function blankWordInSentence(sentence, english) {
+  const esc = english.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  let re;
+  if (english.length === 1) {
+    re = new RegExp('\\b' + esc + '\\b', 'g');
+  } else if (english.length <= 3) {
+    const last = esc.slice(-1);
+    re = new RegExp('\\b' + esc + '(?:' + last + ')?(?:s|es|d|ed|ing|en|n|er|est)?\\b', 'gi');
+  } else {
+    re = new RegExp('\\b' + esc + '[a-z]*\\b', 'gi');
+  }
+  return sentence.replace(re, '___');
+}
+
 function pickWrongOptions(word, count) {
   const lv  = _wordLevel(word);
   const ans = word.english.toLowerCase();
@@ -4307,7 +4959,7 @@ function triggerSentenceChallenge(word, wordId, learnedIds, prevPos) {
   const sent = word.sentences[Math.floor(Math.random() * word.sentences.length)];
 
   // 把單字在例句中挖空
-  const blankEn = sent.en.replace(new RegExp('\\b' + word.english + '[a-z]*\\b', 'gi'), '___');
+  const blankEn = blankWordInSentence(sent.en, word.english);
 
   // 3 個選項：正確單字 + 2 個干擾詞（來自已學單字）
   const otherIds = learnedIds.filter(id => id !== wordId);
@@ -6088,7 +6740,7 @@ function showMazeQuestion() {
     </div>`;
   } else if (qType === 'sentence') {
     const sent = word.sentences && word.sentences[0];
-    const blankSent = sent ? sent.en.replace(new RegExp('\\b'+word.english+'[a-z]*\\b','gi'),'___') : word.english;
+    const blankSent = sent ? blankWordInSentence(sent.en, word.english) : word.english;
     qHtml = `<div style="font-size:18px;font-weight:700;color:#333;line-height:1.7;margin:10px 0">"${blankSent}"</div>
        ${sent ? `<div style="font-size:13px;color:#aaa;margin-bottom:4px">${sent.zh}</div>` : ''}`;
     autoSpeak = false;

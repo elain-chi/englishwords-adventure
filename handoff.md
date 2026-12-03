@@ -33,6 +33,15 @@
 
 ## 最近完成的改動（2026-12-03）
 
+### Level 5（146 字）＋ Level 6（118 字）——6 級全部完成
+- **L5（抽象字與進階字）**7 個主題：時間與頻率(18)、想法與生活(23)、各種人物(10)、生活中的東西(22)、形狀與單位(12)、進階動詞(31)、進階形容詞(30)。ID 前綴 `L5_TM/ID/PP/TH/MS/VB/AJ`。
+- **L6（功能字）**9 個主題：人稱代名詞(12)、指東西的字(12)、疑問詞(8)、數量的字(18)、連接的字(12)、方向與位置的字(20)、加強語氣的字(15)、打招呼與方位(13)、基本動詞與助動詞(8)。ID 前綴 `L6_PR/TG/QW/QT/CJ/PP/AD/GR/MV`。
+- 兩關都是每字 2 句、每句 ≤10 字。**沒有收的字**：冠詞 a、the（做成單字卡很難教）、kill、hunt、fat、blind（不適合小朋友）。
+- **全遊戲 6 級共 884 字**（175＋143＋156＋146＋146＋118）。1200 字清單還剩約 180 個字因為 PDF 轉檔損壞讀不到，加上一些重複或不適合的字，所以沒有用到 1200 字。
+- **填空題挖空規則改了（關鍵規則）**：新增 `blankWordInSentence(sentence, english)`，挑戰格與複習迷宮共用。4 個字母以上維持原本規則（開頭相同就挖）；2～3 個字母只挖「單字＋常見字尾」（避免 in 把 into 挖掉）；1 個字母（I）只挖完全相同、大小寫也一樣的字。實測 L1～L4 共 1240 句的挖空結果跟舊規則完全一樣。
+- L5、L6 卡片已解鎖時顯示 👑 大師單字、💎 冠軍單字。
+- 已用瀏覽器實測：L4 全學完 → L5 解鎖；L5 學一半 → L6 鎖住；L5 全學完 → L6 解鎖；L1～L6 各開一局都抽到本關的字（L1 8 字、L2～L6 12 字）；別關的字 L5 1.92%、L6 2.16%；實際點 L6 → 出發，單字卡與例句正常；填空題「I」顯示為「___ like ice cream.」；新分頁 console 零錯誤。
+
 ### Level 4 單字庫（146 字）＋ 6 張關卡卡片
 - **總級數定案：6 級**（Chi 2026-12-03 確認）。剩下的字規劃：L4 放看得到、畫得出來的字；L5、L6 放抽象字與功能字（because、however、believe、always…），例句可以比較長（≤10 字）。
 - L4 共 11 個主題：家人(10)、更多職業(12)、更多動物(9)、學校與科目(12)、生活用品(16)、更多地點(11)、自然(11)、更多食物(9)、數字與序數(12)、常用動詞(26)、感受與描述(18)。每句 ≤7 字；ID 前綴 `L4_FM/JB/AN/SC/TH/PL/NT/FD/NM/VB/AJ`。
@@ -117,6 +126,7 @@ gameState.progress     // 存檔：players[].learnedWordIds、sessionHistory…
 | `LEVEL_WORD_IDS` | SCENES 定義後 | **依關卡分流的單字池**，`{1: ALL_WORD_IDS, 2: [...]}`；`startGame()` 靠這個決定抽哪些字，沒有對應等級退回 L1。加 L3+ 內容時要在這裡加一筆 |
 | `_updateUnlockedLevels(profile)` | `_fixUnlockedLevels` 上方 | **唯一的關卡解鎖判斷**：上一關單字全學過才開下一關，關卡清單是 `LATER_LEVELS`（2～6） |
 | `_refreshLevelCards(unlocked)` | 同上 | 依狀態切換 L2～L6 卡片：沒有單字庫 🚧「尚未開放」／未解鎖 🔒「待解鎖」／已解鎖顯示 `LEVEL_CARD_INFO` |
+| `blankWordInSentence(sentence, english)` | `pickWrongOptions` 上方 | 填空題挖空規則（挑戰格、複習迷宮共用），依單字長短用不同規則 |
 | `pickWrongOptions(word, count)` | `LEVEL_WORD_IDS` 下方 | 全遊戲共用的測驗錯誤選項抽法，比例在 `QUIZ_OTHER_LEVEL_RATE` |
 | `_autoSaveOnHide()` | 檔尾（返回鍵攔截區塊旁） | 保險存檔，掛在 `pagehide`/`visibilitychange`，畫面被隱藏就自動存 session |
 
@@ -184,8 +194,8 @@ const WORDS = [
 | L2 | 143 | 286（每字2句，每句≤5字） | ✅ 完成（2026-09-12） |
 | L3 | 156 | 312（每字2句，每句≤6字） | ✅ 完成（2026-12-03） |
 | L4 | 146 | 292（每字2句，每句≤7字） | ✅ 完成（2026-12-03） |
-| L5 | — | ≤10字/句 | ❌ 待製作 |
-| L6 | — | ≤10字/句 | ❌ 待製作 |
+| L5 | 146 | 292（每字2句，每句≤10字） | ✅ 完成（2026-12-03） |
+| L6 | 118 | 236（每字2句，每句≤10字） | ✅ 完成（2026-12-03） |
 
 L1 Word ID 場景前綴：S1 家庭、S6 動作、BD 身體、NM 數字、CL 顏色、AN 動物、FD 食物、VB 動詞、AJ 形容詞、TH 物品、PL 場所、NT 自然、TR 交通、EX 補充
 
@@ -314,7 +324,8 @@ L1 Word ID 場景前綴：S1 家庭、S6 動作、BD 身體、NM 數字、CL 顏
 - `preview_click` 有時無法點到 `event-modal` 裡的按鈕，改用 `preview_eval` 直接呼叫函式測試
 - 本機伺服器需先在 Claude Code 啟動（Run 按鈕或 launch.json）
 - **測驗錯誤選項規則（關鍵規則，2026-12-03 定）**：全遊戲 5 種題型（學習測驗、複習格、魔王戰、閃電回合、複習迷宮）統一呼叫 `pickWrongOptions(word, count)`。錯誤選項主要從「正確答案那一關」抽，每個錯誤選項有 `QUIZ_OTHER_LEVEL_RATE`（目前 0.02＝2%）機率改抽別關的字。Chi 要求別關的字**要在 3% 以下**，實測 2 萬題約 2.1%。同拼字的字不會同時出現。自訂單字算玩家目前這一關。（2026-12-03 之前是從所有關卡平均亂抽）
-- 做 L5、L6 單字庫：用 `tools/build-level.js` 寫進 `LEVEL_WORD_IDS`，卡片會自動從「尚未開放」變成可解鎖，不用改卡片程式
+- 6 級單字庫都做完了。之後若要補字或加 L7，用 `tools/build-level.js`（只能新增一整關；補字到既有關卡要手動改 `index.html`），也要在 `LATER_LEVELS`、`LEVEL_CARD_INFO` 和選關卡片 HTML 加上新的關卡
+- 🧹 有 7 句 L1／L2 的舊例句裡沒有出現該單字本身，填空題會挖不到空格（2026-12-03 健檢找到，還沒修）：L1 baby「Babies are cute.」、foot「Stomp your feet hard!」、tooth「Brush your teeth daily!」；L2 morning「I eat breakfast early.」、desk「Put the book here.」、store「I buy milk today.」、bakery「I buy fresh bread.」
 - 單字來源 `words_1200_raw.txt` 是 PDF 轉出來的，約 180 個字轉壞了（只剩編號或空白），挑字時要人工核對
 - 🧹 `gameState.progress.unlockedLevels`（全域那份，魔王勝利時寫入、最多到 3）只寫不讀，實際解鎖看的是各玩家的 `profile.unlockedLevels`；疑似死碼，待健檢處理
 
