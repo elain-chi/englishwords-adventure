@@ -834,9 +834,6 @@ const SCENES = {
       { id:"L1_S1_012", english:"girl",    chinese:"女孩",      emoji:"👧",   category:"people",
         sentences:[{en:"The girl sings.",zh:"女孩在唱歌。"},{en:"The girl is sweet.",zh:"女孩很可愛。"}],
         letters:["g","i","r","l"] },
-      { id:"L1_S1_013", english:"baby",    chinese:"嬰兒",      emoji:"🍼",   category:"people",
-        sentences:[{en:"A baby cries.",zh:"一個嬰兒在哭。"},{en:"The baby is cute.",zh:"這個嬰兒好可愛。"}],
-        letters:["b","a","b","y"] },
       { id:"L1_S1_014", english:"king",    chinese:"國王",      emoji:"👑",   category:"people",
         sentences:[{en:"The king is brave.",zh:"國王很勇敢。"},{en:"The king wears a crown.",zh:"國王戴著王冠。"}],
         letters:["k","i","n","g"] },
@@ -3570,7 +3567,7 @@ const ALL_WORD_IDS = [
   ...SCENES.scene_L1_extra.words.map(w => w.id),
   ...SCENES.scene_L1_more.words.map(w => w.id),
   ...SCENES.scene_L1_gept.words.map(w => w.id),
-]; // 212 words total — Level 1
+]; // 211 words total — Level 1
 
 // 各關卡對應的單字池（依 gameState.player.level 選用；沒有對應等級就退回 Level 1）
 const LEVEL_WORD_IDS = {
@@ -7744,6 +7741,12 @@ function resumeSession() {
   if (!saved) return;
   Object.assign(gameState.player, saved.player);
   Object.assign(gameState.session, saved.session);
+  // 舊存檔可能有已經刪掉的單字（例如 2026-12-03 刪掉的重複 baby L1_S1_013），濾掉避免出錯
+  const _exists = id => !!ALL_WORDS[id];
+  const s = gameState.session;
+  if (Array.isArray(s.wordGroups))   s.wordGroups   = s.wordGroups.map(g => (g || []).filter(_exists));
+  if (Array.isArray(s.learnedWords)) s.learnedWords = s.learnedWords.filter(_exists);
+  if (Array.isArray(s.wrongWords))   s.wrongWords   = s.wrongWords.filter(_exists);
   diceRolling = false;
   showScreen('map');
   renderMap();
