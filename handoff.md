@@ -325,7 +325,7 @@ L1 Word ID 場景前綴：S1 家庭、S6 動作、BD 身體、NM 數字、CL 顏
 - 本機伺服器需先在 Claude Code 啟動（Run 按鈕或 launch.json）
 - **測驗錯誤選項規則（關鍵規則，2026-12-03 定）**：全遊戲 5 種題型（學習測驗、複習格、魔王戰、閃電回合、複習迷宮）統一呼叫 `pickWrongOptions(word, count)`。錯誤選項主要從「正確答案那一關」抽，每個錯誤選項有 `QUIZ_OTHER_LEVEL_RATE`（目前 0.02＝2%）機率改抽別關的字。Chi 要求別關的字**要在 3% 以下**，實測 2 萬題約 2.1%。同拼字的字不會同時出現。自訂單字算玩家目前這一關。（2026-12-03 之前是從所有關卡平均亂抽）
 - 6 級單字庫都做完了。之後若要補字或加 L7，用 `tools/build-level.js`（只能新增一整關；補字到既有關卡要手動改 `index.html`），也要在 `LATER_LEVELS`、`LEVEL_CARD_INFO` 和選關卡片 HTML 加上新的關卡
-- 🧹 有 7 句 L1／L2 的舊例句裡沒有出現該單字本身，填空題會挖不到空格（2026-12-03 健檢找到，還沒修）：L1 baby「Babies are cute.」、foot「Stomp your feet hard!」、tooth「Brush your teeth daily!」；L2 morning「I eat breakfast early.」、desk「Put the book here.」、store「I buy milk today.」、bakery「I buy fresh bread.」
+- 例句規則：**每句例句都要出現單字本身**（不能只有變化形，例如 teeth、babies），否則填空題挖不到空格。2026-12-03 已修好 L1、L2 的 7 句，L1～L6 共 1768 句全部挖得到
 - 單字來源 `words_1200_raw.txt` 是 PDF 轉出來的，約 180 個字轉壞了（只剩編號或空白），挑字時要人工核對
 - 🧹 `gameState.progress.unlockedLevels`（全域那份，魔王勝利時寫入、最多到 3）只寫不讀，實際解鎖看的是各玩家的 `profile.unlockedLevels`；疑似死碼，待健檢處理
 
