@@ -540,13 +540,6 @@
     50%      { box-shadow: 0 0 0 3px #FF4081, 0 0 16px rgba(255,107,107,0.8); }
   }
 
-  /* Music note animation for watermelon feeding */
-  @keyframes noteFloat {
-    0%   { transform: translate(0,0) rotate(0deg) scale(1); opacity:1; }
-    100% { transform: translate(var(--nx),var(--ny)) rotate(var(--nr)) scale(0.5); opacity:0; }
-  }
-  .note-particle { position:absolute; pointer-events:none; font-size:24px; animation:noteFloat 1.2s ease-out forwards; }
-
   @keyframes diceRoll {
     0%  { transform: rotate(0deg)   scale(1);   }
     20% { transform: rotate(120deg) scale(1.3); }
@@ -3773,7 +3766,7 @@ const gameState = {
     wordGroups: [[], [], [], []],
     doubleNextRoll: false, phase: "learning", currentGroupIndex: 0
   },
-  progress: { completedSessions: [], totalWrongWords: [], unlockedLevels: [1], players: [] }
+  progress: { completedSessions: [], totalWrongWords: [], players: [] }
 };
 
 let learnState = {
@@ -3928,7 +3921,6 @@ function continuePlayer(profileId) {
 }
 
 function goToCharacter() { showScreen('character'); }
-function showSavedInfo() {}
 
 // ===================================================
 // CHARACTER SELECT
@@ -4281,15 +4273,6 @@ function _getEnVoice() {
       || v.find(x => x.lang.startsWith('en'))
       || null;
 }
-function _makeUtt(text, rate) {
-  const u = new SpeechSynthesisUtterance(text);
-  u.rate = rate;
-  const v = _getEnVoice();
-  if (v) { u.voice = v; u.lang = v.lang; }
-  else    { u.lang = 'en-US'; }
-  return u;
-}
-
 // ── 依序朗讀（核心）─────────────────────────────────────
 // iOS Safari : cancel() 後需 120ms 才能再 speak
 // Android    : 50ms 讓 cancel 生效；onerror 時自動用裝置預設語音重試
@@ -4415,11 +4398,6 @@ function speakWord(text) {
   _speakQueue([{ text, rate: 0.8 }]);
 }
 
-function speakSentence(sentIndex) {
-  const word = learnState.words[learnState.currentWordIndex];
-  const text = word.sentences[sentIndex].en;
-  speakSentenceText(text, sentIndex);
-}
 function speakSentenceText(text, sentIndex) {
   const word = learnState.words[learnState.currentWordIndex];
   _speakQueue([{ text, rate: 0.85 }]);
@@ -5576,25 +5554,6 @@ function triggerSentenceChallenge(word, wordId, learnedIds, prevPos) {
 }
 
 // ── 🍉 挑戰格西瓜餵食 ───────────────────────────────────────
-function spawnNotes() {
-  const notes = ['♪','♫','♬','🎵','🎶'];
-  const modal  = document.getElementById('event-modal');
-  if (!modal) return;
-  const rect = modal.getBoundingClientRect();
-  for (let i = 0; i < 8; i++) {
-    const el = document.createElement('span');
-    el.className = 'note-particle';
-    el.textContent = notes[Math.floor(Math.random() * notes.length)];
-    const nx = (Math.random() - 0.5) * 120 + 'px';
-    const ny = -(40 + Math.random() * 80) + 'px';
-    const nr = (Math.random() - 0.5) * 60 + 'deg';
-    el.style.cssText = `left:${Math.random()*80+10}%;top:40%;--nx:${nx};--ny:${ny};--nr:${nr};`;
-    el.style.animationDelay = (i * 0.1) + 's';
-    modal.appendChild(el);
-    setTimeout(() => el.remove(), 1400);
-  }
-}
-
 function challengeFeedWatermelon() {
   const btn = document.getElementById('chal-feed-btn');
   if (btn) btn.disabled = true;
@@ -6231,55 +6190,6 @@ function playMelody(notes, bpm) {
     return (t - ctx.currentTime) * 1000;
   } catch(e) { return 0; }
 }
-
-const REST_SONGS = [
-  {
-    title: 'Twinkle Twinkle Little Star',
-    lines: ['Twinkle, twinkle, little star','How I wonder what you are','Up above the world so high','Like a diamond in the sky'],
-    bpm: 110,
-    notes: [
-      [262,1],[262,1],[392,1],[392,1],[440,1],[440,1],[392,2],
-      [349,1],[349,1],[330,1],[330,1],[294,1],[294,1],[262,2],
-      [392,1],[392,1],[349,1],[349,1],[330,1],[330,1],[294,2],
-      [392,1],[392,1],[349,1],[349,1],[330,1],[330,1],[294,2],
-      [262,1],[262,1],[392,1],[392,1],[440,1],[440,1],[392,2],
-      [349,1],[349,1],[330,1],[330,1],[294,1],[294,1],[262,2],
-    ]
-  },
-  {
-    title: 'Row Row Row Your Boat',
-    lines: ['Row, row, row your boat','Gently down the stream','Merrily, merrily, merrily, merrily','Life is but a dream'],
-    bpm: 120,
-    notes: [
-      [262,1.5],[262,0.5],[262,1],[294,0.5],[330,2],
-      [330,0.5],[294,0.5],[330,0.5],[349,1],[392,3],
-      [523,0.67],[523,0.67],[523,0.67],[392,0.67],[392,0.67],[392,0.67],[330,0.67],[330,0.67],[330,0.67],[262,1],
-      [392,1],[349,0.5],[330,1],[262,3],
-    ]
-  },
-  {
-    title: 'Old MacDonald Had a Farm',
-    lines: ['Old MacDonald had a farm','E-I-E-I-O','And on his farm he had a cow','With a moo moo here!'],
-    bpm: 120,
-    notes: [
-      [392,1],[392,1],[392,1],[294,1.5],[330,0.5],[330,1],[294,2],
-      [330,1],[330,1],[262,2],[262,1],[0,1],
-      [392,1],[392,1],[392,1],[294,1.5],[330,0.5],[330,1],[294,2],
-      [294,1],[294,1],[262,4],
-    ]
-  },
-  {
-    title: 'Head, Shoulders, Knees and Toes',
-    lines: ['Head, shoulders, knees and toes','Knees and toes!','Eyes and ears and mouth and nose','Head, shoulders, knees and toes'],
-    bpm: 130,
-    notes: [
-      [262,0.5],[294,0.5],[330,0.5],[349,0.5],[392,1],[392,1],[349,1],[330,1],
-      [330,1],[294,1],[262,2],
-      [523,1],[523,1],[440,1],[440,1],[392,2],
-      [349,0.5],[349,0.5],[330,0.5],[330,0.5],[294,1],[294,1],[262,2],
-    ]
-  },
-];
 
 // ── 🏃 運動格 ────────────────────────────────────────────
 const EXERCISE_CARDS = [
@@ -7043,11 +6953,6 @@ function bossBattleEnd(playerWon) {
         words: (gameState.session.wordGroups || []).flat(),
         wrong: [...(gameState.session.wrongWords || [])]
       });
-    }
-    const nextLv = gameState.player.level + 1;
-    if (nextLv <= 3 && !(gameState.progress.unlockedLevels || []).includes(nextLv)) {
-      if (!gameState.progress.unlockedLevels) gameState.progress.unlockedLevels = [1];
-      gameState.progress.unlockedLevels.push(nextLv);
     }
     (gameState.session.wrongWords || []).forEach(id => {
       if (!gameState.progress.totalWrongWords.includes(id)) gameState.progress.totalWrongWords.push(id);
@@ -8506,48 +8411,6 @@ function showGameGuide() {
 
     </div>`;
 }
-function testTTSNow() {
-  const out = document.getElementById('tts-test-result');
-  if (!window.speechSynthesis) {
-    if (out) out.textContent = '❌ 此裝置不支援語音 API';
-    return;
-  }
-  const voices = speechSynthesis.getVoices();
-  const enV = voices.filter(v => v.lang && v.lang.startsWith('en'));
-  const picked = _getEnVoice();
-  if (out) out.textContent = `載入中…（共 ${voices.length} 個語音，英文 ${enV.length} 個）`;
-
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance('hello');
-  u.lang = 'en-US'; u.rate = 0.9;
-  if (picked) { u.voice = picked; u.lang = picked.lang; }
-
-  let replied = false;
-  const tid = setTimeout(() => {
-    if (!replied) {
-      replied = true;
-      if (out) out.innerHTML =
-        `⚠️ 沒有回應（靜默）<br>` +
-        `<span style="font-size:12px">語音總數:${voices.length} 英文:${enV.length}<br>` +
-        `選用:${picked ? picked.name : '無'}<br>` +
-        (enV.length === 0 ? '→ 請安裝 Google TTS 英文語音包' : '→ 已有英文語音但無聲，請回報') +
-        `</span>`;
-    }
-  }, 4000);
-  u.onend = () => {
-    if (!replied) { replied = true; clearTimeout(tid);
-      if (out) out.innerHTML =
-        `✅ 有聲音！語音正常<br>` +
-        `<span style="font-size:12px">使用：${picked ? picked.name+' ('+picked.lang+')' : 'en-US 預設'}</span>`; }
-  };
-  u.onerror = (e) => {
-    if (!replied) { replied = true; clearTimeout(tid);
-      if (out) out.innerHTML =
-        `❌ 錯誤：${e.error}<br>` +
-        `<span style="font-size:12px">語音:${picked ? picked.name : '無'} / 英文語音數:${enV.length}</span>`; }
-  };
-  setTimeout(() => speechSynthesis.speak(u), 80);
-}
 function toggleSound() {
   soundEnabled = !soundEnabled;
   localStorage.setItem('soundEnabled', soundEnabled ? '1' : '0');
@@ -8593,7 +8456,7 @@ function confirmClearProgress() {
 function clearAllProgress() {
   localStorage.removeItem('englishAdventure_progress');
   clearSavedSession();
-  gameState.progress = { completedSessions: [], totalWrongWords: [], unlockedLevels: [1], players: [] };
+  gameState.progress = { completedSessions: [], totalWrongWords: [], players: [] };
   closeParentMode();
   resetGame();
   initStart();
