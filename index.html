@@ -3640,6 +3640,15 @@ const LEVEL_WORD_IDS = {
   ], // 145 words total — Level 6
 };
 
+// 「已學 X／總數」全遊戲唯一算法（首頁、過關畫面、家長學習紀錄共用；Chi 2026-12-04 選 A：總數＝全部關卡）
+// 只算目前單字庫裡有的字：自訂單字、已刪除的舊字不算，所以「已學」不會超過總數
+const ALL_LEVEL_WORD_SET = new Set(Object.values(LEVEL_WORD_IDS).flat());
+function getLearnedProgress(profile) {
+  const ids = (profile && profile.learnedWordIds) || [];
+  const learned = ids.filter(id => ALL_LEVEL_WORD_SET.has(id)).length;
+  return { learned, total: ALL_LEVEL_WORD_SET.size };
+}
+
 // ── 測驗錯誤選項的抽法（全遊戲共用，所有題型都走這裡）──────────
 // 錯誤選項主要從「正確答案那一關」的單字抽；每個錯誤選項有 QUIZ_OTHER_LEVEL_RATE 的機率改抽別關的字
 // （例：L3 題目偶爾出現 L1 的 candy）。Chi 要求別關的字要在 3% 以下，所以設 2%。
@@ -3830,8 +3839,7 @@ function initStart() {
     html += `<div style="font-size:13px;color:#aaa;font-weight:700;margin:10px 0 6px">選擇冒險者繼續挑戰：</div>`;
     players.slice(0, 4).forEach(p => {
       const ce       = CHARACTER_EMOJIS[p.character] || '🐧';
-      const done     = (p.learnedWordIds||[]).length;
-      const total    = ALL_WORD_IDS.length;
+      const { learned: done, total } = getLearnedProgress(p);
       const sessions = p.sessionsCompleted || 0;
       const unlocked = p.unlockedLevels || [1];
       const maxLv    = Math.max(...unlocked);
@@ -6991,8 +6999,7 @@ function showBossResult(playerWon, triggerMaze) {
   if (playerWon) {
     const char = CHARACTER_EMOJIS[gameState.player.character] || '🐧';
     const profile = getCurrentProfile();
-    const learnedCount = profile ? profile.learnedWordIds.length : 0;
-    const totalWords = ALL_WORD_IDS.length;
+    const { learned: learnedCount, total: totalWords } = getLearnedProgress(profile);
     const allLearned = learnedCount >= totalWords;
     const bottomHtml = triggerMaze
       ? `<div style="font-size:13px;color:#FF8C00;font-weight:900;margin-bottom:10px">🏚️ 複習迷宮在等你！</div>
@@ -7012,7 +7019,7 @@ function showBossResult(playerWon, triggerMaze) {
       <div style="font-size:14px;color:#888;margin-bottom:4px">🔨 ${gameState.session.hammerCount||0} 個　🍙 ${gameState.session.onigiriCount||0} 顆</div>
       <div style="font-size:15px;font-weight:900;margin-bottom:6px;color:${allLearned?'#E91E63':'#4CAF50'}">
         📚 已學單字：${learnedCount} / ${totalWords}
-        ${allLearned ? '　🎊 Level 2 解鎖！' : ''}
+        ${allLearned ? '　🎊 全部單字都學完了！' : ''}
       </div>
       ${bottomHtml}`);
     spawnStars();
@@ -7828,7 +7835,6 @@ function pmShowSession(playerIdx, sessionIdxStr) {
 
 function showParentDashboard() {
   const players = [...(gameState.progress.players || [])].sort((a,b) => (b.lastPlayed||0)-(a.lastPlayed||0));
-  const totalWords = ALL_WORD_IDS.length;
   const totalSessions = gameState.progress.completedSessions.length;
 
   let playersHtml = '';
@@ -7839,7 +7845,7 @@ function showParentDashboard() {
     window._pmPlayers = players;
     playersHtml = players.map((p, pi) => {
       const ce       = CHARACTER_EMOJIS[p.character] || '🐧';
-      const done     = (p.learnedWordIds||[]).length;
+      const { learned: done, total: totalWords } = getLearnedProgress(p);
       const sess     = p.sessionsCompleted || 0;
       const pct      = Math.round(done / totalWords * 100);
       const unlocked = p.unlockedLevels || [1];
